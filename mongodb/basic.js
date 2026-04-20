@@ -8,10 +8,7 @@ app.use(express.json());
 
 app.get("/users", async (req, res) => {
   try {
-    const users = await userModel.find({
-      $or: [{ city: "Delhi" }, { city: "Mumbai" }],
-    });
-
+    const users = await userModel.find().sort({ age: 1 });
     res.json({
       users,
     });

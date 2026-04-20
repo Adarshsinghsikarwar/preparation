@@ -1,5 +1,5 @@
 1. Protocols
-   # Protocols are a set of rules and regulations setup to communicae and share information over a network.
+   # Protocols are a set of rules and regulations setup to communicate and share information over a network.
    * example : HTTP, UDP, TCP/IP, SMTP, etc.
 2. Packets
    # In order to share data , we can't send big chunk of data, over the network. so we divide the data in smaller chunks , these small chunks are called as packets.
@@ -156,13 +156,63 @@
 
 
 24. TCP (3-way handshake, congestion control)
-25. UDP
+  Congestion control is a technique used by TCP to adjust the data sending rate to avoid network overload. 
+
+25. UDP 
 26. HTTP/1.1 vs HTTP/2 vs HTTP/3
-27. HTTPS and TLS
-28. DNS Resolution
+   
+27. HTTPS and TLS (transport layer security)
+    1. TLS (Transport Layer Security) is a protocol that:
+    2. Encrypts data
+    3. Ensures data is not tampered with
+    4. Verifies identity of server
+
+    type of encryption :
+    1. Symmetric encryption - same key is used for encryption and decryption.
+    2. Asymmetric encryption - different keys are used for encryption and decryption (public key and private key).
+
+    what is digital certificate 
+    * A file that prove
+     1. server identity
+     2. public key of the server
+
+
+28. DNS Resolution(Domain name system)
+    * Process of converting a domain name → IP address
+    * Browser → DNS Resolver → Internet → IP Address → Server
+
+    * Browser Cache Check - “Do I already know this IP?”
+    * OS Cache Check - “Do I already know this IP?”
+    * Resolver (ISP DNS) Check - If not found: Request goes to DNS Resolver
+    * Root Server - “Where is the .com TLD Server?”
+    * TLD Server - “Where is the google.com Authoritative Name Server?”
+    * Authoritative Name Server - “Here is the IP address for google.com”
+    * Response Back - Resolver → OS → Browser
+
+
+   
 29. Load Balancing (Layer 4 vs Layer 7)
 30. Reverse Proxy
+   1. A Reverse Proxy is a server that sits in front of backend servers and handles client requests on their behalf.
+   2. User → Reverse Proxy → Backend Server
+   3. In a forward proxy: Client hides behind proxy
+   4. In a reverse proxy: Server hides behind proxy
+   5.  🧭 Request Routing : It decides which backend server should handle the request.
+   6.  ⚖️ Load Balancing : Yes—reverse proxy can act as a load balancer
+   7. Tools like NGINX and HAProxy do both: Reverse Proxy ✅ , Load Balancer ✅
+   8. 🔐 Security Layer : Hides backend servers (IP not exposed)
+   9. 4. 🚀 Caching
+   10. SSL Termination : Handles TLS encryption/decryption
 31. Latency vs Throughput
+ Latency = How fast one request is handled
+ Throughput = How many requests are handled per unit time
 32. CDN
+  * a globally distributed network of servers that deliver content to users from the nearest location instead of the original server.
 33. Caching Layers
+   * multiple levels of cache placed at different points in a system to reduce latency and load
+   1. Browser Cache (Client-side)
+   2. CDN Cache (Edge Cache)
+   3. Reverse Proxy Cache (e.g., NGINX)
+   4. Application Cache (In-memory cache like Redis)
+   5. Database Cache (e.g., Memcached)
 34. Complete Request Flow (DNS → TCP → TLS → HTTP → Response)

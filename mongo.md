@@ -35,61 +35,63 @@
 
 3. Logical Operators (15)
    $and → age > 25 AND city Delhi - await userModel.find({  $and: [{ age: { $gt: 25 } }, { city: "Delhi" }],});
-    $or → city Delhi OR Mumbai - 
-   $not → not active
-   $nor → neither Delhi nor Mumbai
-   active AND salary > 50k
-   inactive OR salary < 50k
-   city Delhi AND skills include MongoDB
-   age > 25 OR salary > 60k
-   NOT city Bangalore
-   users who are active OR have MongoDB skill
-   combine 3 conditions
-   salary > 40k AND < 70k AND active
+    $or → city Delhi OR Mumbai - await userModel.find({  $or: [{ city: "Delhi" }, { city: "Mumbai" }],});
+   $not → not active - await userModel.find({ isActive: { $not: { $eq: true } } });
+   $nor → neither Delhi nor Mumbai - await userModel.find({ $nor: [{ city: "Delhi" }, { city: "Mumbai" }],});
+   active AND salary > 50k - await userModel.find({ $and: [{ isActive: true }, { salary: { $gt: 50000 } }], });
+   inactive OR salary < 50k - await userModel.find({$and :[{ isActive : false} ,{salary : {$lt : 50000}}] })
+   city Delhi AND skills include MongoDB - await userModel.find({{ city: "Delhi", skills: "MongoDB" }})
+   age > 25 OR salary > 60k - await userModel.find({$or: [{ age: { $gt: 25 } }, { salary: { $gt: 60000 } }] })
+   NOT city Bangalore - await userModel.find({{ city: { $ne: "Bangalore" } }})
+
+   users who are active OR have MongoDB skill - await userModel.find({ $or: [{ isActive: true }, { skills: "MongoDB" }]})
+   combine 3 conditions - await userModel.find( $and: [{ age: { $gt: 20 } },{ city: "Delhi" },{ isActive: true }] )
+   salary > 40k AND < 70k AND active - await userModel.find({ isActive: true, salary: { $gt: 40000, $lt: 70000 }})
    city Delhi OR Bangalore AND active
    users with no skills OR inactive
    users not matching any condition
 
 4. Array Queries (15)
-   Find users with skill MongoDB
-   Find users with multiple skills
-   Find users with exactly 2 skills
-   Find users with skill in ["React", "Node"]
-   Find users without MongoDB skill
-   Find users with empty skills
-   Find users where skills include both MongoDB and Express
-   Find users with at least 1 skill
-   Find users with 3 skills
-   Find users where skills match regex
-   Find users with orders array size > 1
-   Find users where orders include 101
-   Find users where orders not empty
-   Find users with orders size = 0
-   Find users with nested array condition
+   Find users with skill MongoDB - await userModel.find({ skills : "MongoDB"});
+   Find users with multiple skills - { skills: { $exists: true, $ne: [] } }
+   Find users with exactly 2 skills - {skills : {$size : 2}}
+   Find users with skill in ["React", "Node"] - {skills : {$in : ["React", "Node.js"]}}
+   Find users without MongoDB skill - {skills : {$nin : ["MongoDB"]}}
+   Find users with empty skills - {skills : {$size : 0}}
+   Find users where skills include both MongoDB and Express - {skills : {$all : ["MongoDB","Express"]}}
+   Find users with at least 1 skill - {skills : {$exists : true  , $not : {$size : 0}}}
+   Find users with 3 skills - { skills: { $size: 3 } }
+   Find users where skills match regex - {skills : /mongoDB/}
+   Find users with orders array size > 1 - {skills :{$not: { $size : {$gt : 1}}}}
+   Find users where orders include 101 - { orders: 101 }
+   Find users where orders not empty - { orders: { $ne: [] } }
+   Find users with orders size = 0 - { orders: { $size: 0 } }
+   Find users with nested array condition - { orders: { $exists: true } }
 
 🔹 5. Projection (10)
-    Show only name and email
-    Exclude salary field
-    Show only city
-    Hide \_id field
-    Show name + skills
-    Include only 2 fields
-    Exclude multiple fields
-    Project computed field
-    Rename field using aggregation
-    Show only first skill
+Show only name and email - ({}, { name: 1, email: 1 })
+Exclude salary field - ({}, { salary : 0})
+Show only city - ({}, { city: 1 })
+Hide \_id field - ({}, { \_id: 0 })
+Show name + skills - ({}, { name: 1, skills: 1 })
+Include only 2 fields - ({}, { name: 1, age: 1 })
+Exclude multiple fields - ({}, { salary: 0, createdAt: 0 })
+Project computed field - [{ $project: { name: 1, yearlySalary: { $multiply: ["$salary",12] } } },
+]
+Rename field using aggregation - [{$project : {username : "$name"}}]
+Show only first skill - ({}, { skills: { $slice: 1 } })
 
 🔹 6. Sorting & Limiting (10)
-Sort users by age ascending
-Sort by salary descending
-Get top 3 highest salary users
-Skip first 2 users
-Limit 2 users
-Sort by createdAt
-Sort by name alphabetically
-Combine sort + limit
-Sort orders by price
-Get lowest price order
+Sort users by age ascending - sort({ age: 1 })
+Sort by salary descending - sort({salary : -1})
+Get top 3 highest salary users - sort({salary : -1}).limit(3)
+Skip first 2 users - find().skip(2)
+Limit 2 users - find().limit(2)
+Sort by createdAt - sort({ createdAt: 1 })
+Sort by name alphabetically - sort({ name: 1 })
+Combine sort + limit - sort({ salary: -1 }).limit(2)
+Sort orders by price - sort({ price: 1 })
+Get lowest price order - sort({ price: 1 }).limit(1)
 
 🔹 7. Update Queries (10)
 Update salary of a user
@@ -104,7 +106,7 @@ Replace document
 Update nested field
 
 🔹 8. Delete Queries (5)
-Delete one user
+Delete one user 
 Delete multiple users
 Delete inactive users
 Delete users with no orders
