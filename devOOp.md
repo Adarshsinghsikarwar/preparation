@@ -46,3 +46,19 @@ newtork setting
 software as a service
 platform as a service
 infrastructure as a service
+
+nginx - it is a web server software. which is used to perform reverse proxy.
+
+* apche
+* HA proxy
+* trafic proxy
+
+
+## CI
+continuous integration - it is a software development practice where developers merge their code changes into a central repository frequently, usually several times a day. Each merge triggers an automated build and testing process, allowing teams to detect and address issues early in the development cycle.
+1. Building the project and 
+2. running automated tests
+
+## CD
+continuous delivery - as name suggest , deploying your code continuesly to various envirnment like staging, production etc. it is an extension of continuous integration. it automates the deployment process, allowing teams to release new features and updates to users more quickly and reliably.
+dev/staging/production
