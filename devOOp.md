@@ -19,9 +19,9 @@
 12. bare metal machine - a physical machine without any virtualization layer
 
 13. SSH - it is a crytographic network.
-   SSH use two way to authenticate the user
+    SSH use two way to authenticate the user
      1. password-based
-     2.public key-based
+     2. public key-based
 
 private and public key
 # cat ~/ .ssh/authorized_keys
@@ -37,8 +37,8 @@ ssh root@199.199.88.22
 // http is a application layer protocol
 
 newtork setting 
-1 it is for where i can access my server from
-2 it is for which port i can access my server from
+1. it is for where i can access my server from
+2. it is for which port i can access my server from
 
 * if i selected the os in AWS as abuntu then i have to use -i abhay.pem abuntu@ip of the machine
 *  chmod 700 abhay.pem
