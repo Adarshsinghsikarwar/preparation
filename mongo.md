@@ -113,9 +113,9 @@ Delete users with no orders
 Delete orders with status cancelled
 
 🔹 9. Aggregation (20)
-Count users
-Group by city
-Average salary
+Count users - await userModel.countDocuments();
+Group by city - await userModel.aggregate([{$group : {_id : "$city" , count : {$sum : 1}}}])
+Average salary - await userModel.aggregate([{$group : {_id : null , avgSalary : {$avg : "$salary"}}}])
 Max salary
 Min age
 Sum of salaries

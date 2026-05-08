@@ -7,3 +7,8 @@ I want to create an ai interview in mern stack with chat feature. . explain the 
 content window
 less token
 reduce heugination
+
+// npx neonctl@latest init
+// postgresql://neondb_owner:npg_Dw1RrWBvkHc8@ep-proud-mouse-aq5t6ul2.c-8.us-east-1.aws.neon.tech/neondb?sslmode=require
+
+- psql -h ep-proud-mouse-aq5t6ul2.c-8.us-east-1.aws.neon.tech -d neondb -U neondb_owner -p 5432 

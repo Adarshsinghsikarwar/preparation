@@ -8,7 +8,9 @@ app.use(express.json());
 
 app.get("/users", async (req, res) => {
   try {
-    const users = await userModel.find().sort({ age: 1 });
+    const users = await userModel.aggregate([
+      { $group: {_id: null, avgSalary: { $avg: "$salary" } } },
+    ]);
     res.json({
       users,
     });
