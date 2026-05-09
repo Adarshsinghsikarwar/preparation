@@ -18,3 +18,6 @@ reduce heugination
 - npx prisma migrate dev
 - npx prisma generate : for generate the client
 - npx prisma db seed : for seeding the data
+
+- NEXT JS 
+- npx create-next-app@latest
