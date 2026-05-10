@@ -21,3 +21,8 @@ reduce heugination
 
 - NEXT JS 
 - npx create-next-app@latest
+
+- client side component - React component that runs in the browser and can have interactivity and state management. It is used for building user interfaces and handling user interactions.
+- server side component - React component that runs on the server and is used for rendering the initial HTML of a page. It can fetch data and perform server-side logic before sending the response to the client.
+
+- hydration - server side rendered and client side make it interactive
