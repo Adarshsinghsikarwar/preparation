@@ -12,19 +12,29 @@
 11. sudo vi /etc/hosts - it is a command to edit the hosts file using vi editors
 
 12. ssh root@ip of the machine - it is a command to connect to the remote machine using ssh
+13. ssh -i abhay.pem ubuntu@ip of the machine - it is a command to connect to the remote machine using ssh with the pem file
 13. pwd - it is a command to check the current directory
 14. cat ~/ .ssh/authorized_keys - it is a command
 15. .ssh ls 
+15. whoami
 16. ls ~/.ssh
 15. ls -al  - it is a command to check the ssh directory
 17. chmod 700 abhay.pem - it is a command to change the permission of the file
-18.  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
-source ~/.bashrc - for installing node version manager
-19. nvm install -lts - it is a command to install the latest version of node
+18. 
+  1. curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
+  2. source ~/.bashrc - for installing node version manager
+  3.     nvm install -lts - it is a command to install the latest version of node
 
+this will install the nginx . you don't need to do the port 3000 or 8080 because nginx will take care of that. you just need to tell nginx to which port your application is running and it will forward the request to that port.
 20. sudo apt update - it is a command to update the package list
 21. sudo apt install nginx - it is a command to install nginx
 22. sudo ngnix -s reload - it is a command to reload the nginx configuration
+
+step 1 : 
+  go to domain square and add the domain name for your server ip address. 
+step 2 : 
+   click on the domain name and go to the dns and add the a record .
+   in record add host name then type A and ip address of the ec2 machine. 
 
 step to perform reverse proxy using nginx
 1. install nginx
@@ -38,11 +48,25 @@ step to perform reverse proxy using nginx
  http {
     server {
         listen 80;
-        server_name ec2-13-126-74-152.ap-south-1.compute.amazonaws.com;
+        server_name clothesapp.100devs.com;
     
 
     location / {
         proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+    }
+    server {
+        listen 80;
+        server_name shoesapp.100devs.com;
+    
+
+    location / {
+        proxy_pass http://localhost:3001;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';

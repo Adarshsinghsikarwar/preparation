@@ -49,6 +49,10 @@ infrastructure as a service
 
 nginx - it is a web server software. which is used to perform reverse proxy.
 
+
+
+
+
 * apche
 * HA proxy
 * trafic proxy

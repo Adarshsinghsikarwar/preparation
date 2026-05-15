@@ -39,7 +39,27 @@
 
 
   ## command 
+   1. docker pull node
+   1. docker run -it -rm node - it means interactive and remove the container after it is stopped
+   1. docker image prune - it will remove all the unused images from the system
+   1. -it - it  is use to run a some command in the container like docker run -it node ls . 
+   1. docker run -it --rm node ls .
+   1. docker run --detach -it node : it help to get hash 
+   1. docker attach <container_id>
+   1. docker rm <container_id>
+   1. cat /etc/issue : it will show the os details of the container
 
+   1. tag in docker - it is a label that is use to identify a specific version.
+
+   1. docker inspect node : it will show the details of the image like the layers, the size, the created date, etc.
+   1. docker pause <container_id> : it will pause the container and all the processes running inside it.
+   1. docker unpause <container_id>
+   1. docker logs <container_id> : it will show the logs of the container.
+   1. docker exec -it <container_id> : exec will not create a new container if it was existing and it will run the command in the existing container.
+   1. docker run -it --init <container_id>
+   1. docker run -it --init --publish 3000:5000 <container_id> 
+   1. docker system prune -a 
+   1. docker run -it --init -p 3000:5000 -v "$(pwd):/app" <container_id> - it will mount the current directory to the /app directory in the container and it will allow us to see the changes in the code without rebuilding the image.
    1. docker run mongo
    2. docker images
    3. docker rmi mongo --force
