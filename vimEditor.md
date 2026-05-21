@@ -1,4 +1,4 @@
- 1. vim text.txt - these will open the file or create it if it doesn't exist
+  1. vim text.txt - these will open the file or create it if it doesn't exist
   2. esc + :q - quit vim
   3. i : for insert mode and esc for exit from any mode.
   4. :q! : quit without saving

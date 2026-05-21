@@ -140,30 +140,6 @@
 
     # $cond → Conditional operator = await User.find({ $expr: { $cond: { if: { $gte: ["$age", 18] }, then: "Adult", else: "Minor" } } }); → Returns "Adult" if age ≥ 18, otherwise "Minor"
 
-18. await User.find({
-    $expr: { $gt: ["$salary", "$expenses"] }
-    });
-19. await User.find({
-    $expr: {
-       $gt: [
-         { $subtract: ["$salary", "$expenses"] },
-    20000
-    ]
-    }
- });
-20. await User.aggregate([
-    {
-    $project: {
-                  name: 1,
-                  status: {
-                  $cond: {
-                     if: { $gte: ["$age", 18] },
-    then: "Adult",
-    else: "Minor"
-    }
-    }
-    }
-    ]);
 21. Element Operators
 
     # $exists → Checks if a field exists = await User.find({ email: { $exists: true } }); → Finds documents where email field exists

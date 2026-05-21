@@ -137,3 +137,43 @@
 - class of storage
 
 - lifecycle management
+
+
+# serverless
+
+- we don't need to manage servers anymore.
+- what if we can focus more on writing logic rahter than maintaining servers which are running those logics.
+- serverless is as function as a service (FAAS).
+
+* AWS Lambda 
+ - helps use o write some code logic function directly . 
+ - We don't need to manage and run server.
+ - run on demand. pay per req.
+ - short execution .
+ - it has a very intergration with other aws services.
+ - it support multiple programming language (python , nodejs , java , c# etc).
+ - aws lambda invoke.
+
+# Scalibility in AWS.
+- scalibility is the ability of a system to handle increased load by adding resources.
+
+# Maintainability in AWS
+- maintainability is the ease with which a system can be modified to fix bugs, improve performance or add new features.
+- 
+
+# availability in AWS
+- availability is the percentage of time a system is operational and accessible when needed.
+- monitoring 
+- disaster recovery
+- example - payment application.
+
+# layer 4 load balancer
+- it work on transport layer (TCP/UDP).
+- it does'nt care about the content of the reuest. it just forward the request to the backend server based on the ip address & port number.
+- it faster than layer 7 load balancer.
+- example - vpn 
+
+# layer 7 load balancer
+- it work on application layer (HTTP/HTTPS).
+- it can make routing decision based on the content of the request. it can route the request to different backend server based on the url , header , cookie etc.
+- it is slower than layer 4 load balancer.

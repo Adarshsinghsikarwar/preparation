@@ -40,7 +40,7 @@
 
   ## command 
    1. docker pull node
-   1. docker run -it -rm node - it means interactive and remove the container after it is stopped
+   1. docker run -it --rm node - it means interactive and remove the container after it is stopped
    1. docker image prune - it will remove all the unused images from the system
    1. -it - it  is use to run a some command in the container like docker run -it node ls . 
    1. docker run -it --rm node ls .
@@ -56,7 +56,7 @@
    1. docker unpause <container_id>
    1. docker logs <container_id> : it will show the logs of the container.
    1. docker exec -it <container_id> : exec will not create a new container if it was existing and it will run the command in the existing container.
-   1. docker run -it --init <container_id>
+   1. docker run -it --init <container_id> - 
    1. docker run -it --init --publish 3000:5000 <container_id> 
    1. docker system prune -a 
    1. docker run -it --init -p 3000:5000 -v "$(pwd):/app" <container_id> - it will mount the current directory to the /app directory in the container and it will allow us to see the changes in the code without rebuilding the image.
