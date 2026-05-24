@@ -25,7 +25,7 @@
   - mutli factor authentication.
   - networking control.
   - inline policy- this is a policy which is directly attached to the user.
-- these permission are allocated using JSON document called plicy.
+- these permission are allocated using JSON document called policy.
 - share diff permission to users in your organization.
 - when we create a new aws account. it is  a root account . not everyone in your org should be having access to it. 
 - manage users in your org by providing the relevant persmission
@@ -53,16 +53,16 @@
    * public subnet - this is a subnet which has access to the internet.
    * private subnet - this is a subnet which does not have access to the internet.
  * internet gateway - it allows resources inside public subnet to access internet & allow incoming traffic to the resources subnet.
- * nat gateway - it allows resources inside private subnet to access internet but it does not allow incoming traffic to the resources in private subnet.
+ * nat gateway (Network Address Translation) - it allows resources inside private subnet to access internet but it does not allow incoming traffic to the resources in private subnet.
  * route table - it is a set of rules which is used to determine where the network traffic from your subnet or gateway is directed.
 
  # security group - 
-  - a firewall that controls the incoming & outgoing traffic to your ec2 instance.
+  - A firewall that controls the incoming & outgoing traffic to your ec2 instance.
   - only add allow rules.
   - rules include ip address & port number. for incoming outgoing traffic.  
 
  # netowork acle (NACL)
-  - a firewall whichn controls traffic to & from subnet level.
+  - a firewall which controls traffic to & from subnet level.
   - it has allow & deny rules.
   - include ip address & port number for incoming & outgoing traffic.
 
@@ -84,6 +84,17 @@
 - using this peering . the VPC 's well behave as if they are in the same network.
 
 - VPC peering connection are not transitive.
+
+
+# step in vpc
+1. create a vpc
+2. create subnets (public & private)
+3. create internet gateway & attach it to vpc
+4. create route table & associate it with public subnet.
+5. create nat gateway in public subnet.
+6. create route table & associate it with private subnet.
+7. create security group & add rules to allow traffic to ec2 instance.
+8. vpc peering connection (if needed). 
  
 
 # Amazon S3 (simple storage service)

@@ -84,3 +84,21 @@
    18. docker network ls
    19. docker run --name mongodbcontainer --network <network_name> 
    -p 27017:27017  -v volume_name:/data/db <image_name>
+
+
+
+   after command 
+
+
+   docker version
+   docker info
+   docker image ls
+   docker build -t <image_name>:tagname .
+   docker image inspect nginx
+   docker history node
+   docker search redis
+   docker run --name mynode -it node
+   docker rename oldname newname
+   docker stats
+   docker cp file.txt container:/app
+   docker update --memory 512m container_id
