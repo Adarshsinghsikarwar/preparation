@@ -46,3 +46,7 @@
                 John   | Math   | A     | Mr. Smith
                 John   | Science| B     | Mrs. Johnson
                 Mary   | Math   | A     | Mr. Smith
+
+
+
+- **Denormalization** : Denormalization is the process of intentionally introducing redundancy into a database design to improve read performance. It involves combining tables or adding redundant data to reduce the number of joins required for queries.
