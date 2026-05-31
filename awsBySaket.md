@@ -101,7 +101,7 @@
 
 - S3 stand for (simple storage service).
 - kind of object storage service provided by aws.
-- iy is very crucial part of aws infra . which provide a scalable & reliable object storage.
+- it is very crucial part of aws infra . which provide a scalable & reliable object storage.
 
 # key features of s3
 - backup & store data.
