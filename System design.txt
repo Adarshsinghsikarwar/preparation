@@ -1,0 +1,132 @@
+DNS : it like a notebook for a brower
+Google.com : it is a domain name 
+IP Address : it is unique.or bo system ka hota hai
+Domain or IP Adress ka difference
+Domain name should same
+IP Address can we change 
+
+jab hum brower pe search karte hai google.com then pahle request 
+DNS pe jayega. and bo find karega ek IP Address and after that bo apko 
+particular app open kar dega
+
+HTTP : it content data in plantext
+HTTPS : esme first server ek public key bhej jata hai with secret key . and fir client usko encrypt kar deta hai 
+             and ek tabhi unlock hoga. when secret key public and private milegi.or private key hoti hai server ke pass
+
+How can we send data from fronted to backend
+
+params: baseurl/kjasjdanjd
+query : baseurl?name=anshu&age=22
+
+
+Indexing : only apply on column
+
+after scale we do opatimazation 
+
+Three type of scaling : 
+
+1. horizontal scaling: increase the no of resource-- eg multiple servers : it can be infinite
+2. vertical scaling : increase the size of the resource
+3. auto scaling : it is a concept which is use to distrubuted the control of the user request to the diiferent
+                          server . it is use to maintain.
+
+load balancer : it one type of horizontal scaling. it is a method which use to distrubute the request to the different server
+ 
+ server side cache
+ client side cache
+ network side cache
+
+ In databse we can't store the image directly . we store the url in the databse
+ we store the actual image in aws . in blob strorage . In blob strorage we have some feature like indexing etc.
+ ploten
+
+ data are two type :
+ document based 
+ media text based
+
+Docker 
+1. image
+runtime enviroment
+dependincy
+code base
+OS
+windbound and volume
+
+2. container
+
+docker build  -t intsta-express-server
+docker run insta-express-server
+docker run -p 8080:3000 insta-express-server
+docker ps
+docker stop container_id
+docker exec -t container_id
+docker ps
+docker run -it ubuntu
+docker container ls
+ocker container ls -a
+docker start container_name
+docker stop container_name 
+
+docker exec -it container_name 
+docker run -it -p 1025:1025 -e key=value -e key= value
+
+FROM ubuntu
+RUN apt update
+COPY . .
+
+RUN npm install
+ENTRYPOINT ["node", "main.js"]
+
+to to public the image to docker hub
+ docker build -t name
+ dokcer push image_id
+
+make a docker-compose.yml file
+
+version: '3.8'
+
+services :
+ posgres :
+   image : postgres
+   ports :
+     - '5432:5432'
+   environment :
+     POSTGRES_USER : postgres
+     POSTGRES_DB: review
+     POSTGRES_PASSWORD : password
+
+command 
+ docker compose up
+docker compose down
+docker compose up -d
+
+
+
+docker run hello-world
+Docker has 3 part 
+1. cli
+2. Engine
+3. Registry(docker hub)
+
+docker deamon
+
+
+docker all topic 
+1.problem statement
+2. intstallation of Docker CLI and desktop
+3. understading image and conatianer
+4. running ubbuntu image container
+5.mutiple container
+6.port mapping
+7.environment variable
+8.dockerization of node.js application
+  1. docker file
+  2. caching layers
+  3. publishing to HUB
+9.Docker compose
+  1.Services
+   2.port mapping
+   3.nev variable
+
+
+

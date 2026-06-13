@@ -1,0 +1,47 @@
+1.process.exist(1)
+2. .select("-password");
+3.const isUserExist = await User.exists({ email });
+4. .select("+password");
+5. await user.save();
+6. email: {
+        type: String,
+        required: [ true, "Email is required" ],
+        unique: [ true, "Email must be unique" ],
+        match: [ /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/, "Please fill a valid email address" ]
+       minlength: [ 6, "Password must be at least 6 characters long" ],
+        select: false
+    },
+7.User.exists()
+8.clearCookie("Token")
+9.process.exit(1);
+10.todo.save();
+11.todo.deleteOne();
+unique: true,
+    trim: true,
+    lowercase: true,
+    // uppercase: true,
+    // capitalize: true,
+    // match: /^[a-zA-Z0-9]+$/,
+    // enum: ["admin", "user"],
+    // default: "user",
+    // select: true,
+    // index: true,
+    // sparse: true,
+    // unique: true,
+    // immutable: true,
+    // validate: ,
+    // timestamps: true,
+    // min: 3,
+    // max: 20,
+
+  const salt = await bcrypt.genSalt(10);
+
+MONGODB
+
+Collection : A container for document(Like a table)
+document : A JSON-like record within a collection (Like a row)
+Field : A key-Value pair with in a document (Like a column)
+
+1.use school
+2.db.student.insertOne({name : "Rahul",age:25})
+3.db.students.find()

@@ -1,0 +1,20 @@
+fullsatck framerwork (build on react)
+Client Server Rendering
+Server Side Rendering(SSR)
+Static Site Generation(SSG)
+
+Routing
+
+SEO Better
+Image,Fonts Optimization
+
+npx create-next-next-app
+
+project -name 
+typescript : No
+eslint
+tailwind : Yes
+src : No
+App Router : Yes
+turbopack : No
+No

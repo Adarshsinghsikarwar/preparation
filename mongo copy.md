@@ -140,7 +140,7 @@
 
     # $cond → Conditional operator = await User.find({ $expr: { $cond: { if: { $gte: ["$age", 18] }, then: "Adult", else: "Minor" } } }); → Returns "Adult" if age ≥ 18, otherwise "Minor"
 
-21. Element Operators
+18. Element Operators
 
     # $exists → Checks if a field exists = await User.find({ email: { $exists: true } }); → Finds documents where email field exists
 
@@ -150,13 +150,13 @@
 
     # $size → Size = await User.find({ hobbies: { $size: 3 } }); → Finds documents where hobbies array has exactly 3 elements
 
-22. $all vs $elemMatch
+19. $all vs $elemMatch
 
     # $all → Matches if all specified values are present in the array = await User.find({ hobbies: { $all: ["reading", "gaming"] } }); → Matches if both "reading" and "gaming" are in hobbies array (order doesn't matter)
 
     # $elemMatch → Matches if at least one array element satisfies multiple conditions = await User.find({ scores: { $elemMatch: { $gt: 80, $lt: 90 } } }); → Matches if at least one score is greater than 80 and less than 90
 
-23. All update ways
+20. All update ways
 
     # findOneAndUpdate → Finds a document and updates it atomically = await User.findOneAndUpdate({ name: "Adarsh" }, { age: 30 }, { new: true }); → Returns the updated document
 
@@ -166,7 +166,7 @@
 
     # findByIdAndUpdate → Finds a document by ID and updates it = await User.findByIdAndUpdate("64b8c9f1e4b0a5d6c8f9a2b", { age: 30 }, { new: true }); → Returns the updated document by ID
 
-24. All delete ways
+21. All delete ways
 
     # findOneAndDelete → Finds a document and deletes it atomically = await User.findOneAndDelete({ name: "Adarsh" }); → Returns the deleted document
 
@@ -178,7 +178,7 @@
 
     # findByIdAndDelete("64b8c9f1e4b0a5d6c8f9a2b"); → Returns the deleted document by ID
 
-25. indexes
+22. indexes
 
     # Single Field Index = await User.createIndex({ email: 1 }); → Creates an index on the email field (1 for ascending, -1 for descending)
 
@@ -190,7 +190,7 @@
 
     # Geospatial Index = await User.createIndex({ location: "2dsphere" }); → Enables geospatial queries on the location field
 
-26. managing indexes
+23. managing indexes
 
     # List Indexes = await User.listIndexes(); → Lists all indexes on the User collection
 
@@ -202,7 +202,7 @@
 
     # Drop All Indexes = await User.collection.dropIndexes(); → Drops all indexes on the User collection (except the default \_id index)
 
-27. aggregation framework
+24. aggregation framework
 
     # $match → Filters documents = await User.aggregate([{ $match: { age: { $gt: 30 } } }]); → Matches documents where age is greater than 30
 
@@ -225,14 +225,13 @@
     # $facet → Allows multiple aggregation pipelines in a single stage = await User.aggregate([{ $facet: { ageGroups: [{ $bucket: { groupBy: "$age", boundaries: [0, 18, 30, 50, 100], default: "Other" } }], cityCounts: [{ $group: { _id: "$city", count: { $sum: 1 } } }] } }]); → Creates two facets: one for age groups and one for city counts
 
     # $bucket → Categorizes documents into groups based on specified boundaries = await User.aggregate([{ $bucket: { groupBy: "$age", boundaries: [0, 18, 30, 50, 100], default: "Other" } }]); → Buckets users into age groups
-    
+
     # $addFields → Adds new fields to documents = await User.aggregate([{ $addFields: { fullName: { $concat: ["$firstName", " ", "$lastName"] } } }]); → Adds a fullName field by concatenating firstName and lastName
 
 // debounce and throttle
 // lodash library
 
 # in aggeration we have two thing : 1 stage and operators
-
 
 {} + []
 {} - []

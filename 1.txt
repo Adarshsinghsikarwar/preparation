@@ -1,0 +1,101 @@
+git remote add origin https://github.com/Adarshsinghsikarwar/Responsive.g
+
+organization : it is use to manage project
+branch : it is something which is take all the code of prevoius branch. 
+git clone : it is use to clone a repo 
+git status 
+we have two type of branch : local and remote
+git checkout -b adarsh/feature/loginpage
+git branch 
+git branch -a
+git branch -m filename
+git add filename
+git log
+git log --oneline
+git add .
+git add filename
+git commit -m "add "
+git push origin HEAD
+git switch main
+git filename commitId : this how you can get a patricular file data of branch to another file	
+ls -a
+<<<<
+git fetch : it use to fetch branch name
+git pull origin filaname 
+git --version
+blue mean git is tracking your file updation
+red mean git is not tracking your file updation
+git provide two type of confiq.
+thumb rule that we should follow : Write | add | commit
+
+   1. repo level : it is for particular repo
+   2. global level : it is for all the repo
+
+git config --global user.email "your-email@example.com"
+git config --global user.name "Your Name"
+git config --list
+if we want to update any config . we can run the command again
+git init
+
+cycle of the git
+ git init
+ --working directory
+ |
+ git add
+   |
+   |--> staging area ---
+                                  |
+                                  git commint
+                                   |
+                                   |
+           ---       repo      <--
+           |
+          git push
+            |  
+             ----> github
+
+atomic commits
+git config --global core.editor "code --wait"
+.gitignore
+.gitkeep
+git merge --abort
+git stash 
+git stash apply
+git diff branch1..branch2
+git branch -d filename
+
+3 pillars of git
+commit obejct is actual present in the .git file
+tree object : it is something which help to trace the prevoius information
+blob object : it is something which actully store the data of all the commit
+
+when we have joined the oraganization of company
+.is this task new
+.make sure kis branch se konsi branch banaoge
+.make sure to update respected branch to remote
+.create new branch
+.start working on the task
+
+git fetch : it use to get all the repo branch from remote to local
+
+hum kisbhi branch ka code kisi bhi branch me le sakte hai with the command  git pull origin filename
+
+git revert -m 1 commit_id : with the help of this command we can add and remove the task
+
+to exist by vim editor  :wq
+    1.i for insertion
+    2. if you wrote something in file with the help of vim . but you do not want those changes . then use :q! 
+
+Pull Request : https://github.com/test-organization-sheryians/learn_git_advance/pull/78
+Branch name : adarsh/feature/task2
+
+This is my PR In Which i made a file task2.html
+ Change included
+
+1. First I made task1 . it had introduction about the task1
+2. Task2 has information about the user
+
+This is a PR can you review it. If you want change Let me know.
+
+
+

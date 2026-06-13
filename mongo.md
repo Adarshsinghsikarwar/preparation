@@ -106,7 +106,7 @@ Replace document
 Update nested field
 
 🔹 8. Delete Queries (5)
-Delete one user 
+Delete one user
 Delete multiple users
 Delete inactive users
 Delete users with no orders

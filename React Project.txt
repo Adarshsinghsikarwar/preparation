@@ -1,0 +1,80 @@
+Phase 4
+
+Adaptive difficulty
+
+Finite State Machine logic
+
+This one tests mental clarity in transitions
+
+Project 5 : Data Dashboard – Architecture Maturity
+
+  src/
+ ├── features/
+ │    ├── dashboard/
+ │    │    ├── components/
+ │    │    ├── hooks/
+ │    │    ├── selectors.js
+ │
+ ├── services/
+ │
+ ├── utils/
+ │
+ └── App.jsx
+
+  Concept : 
+  Build Phases
+Phase 1
+
+Fetch API
+
+Show numbers
+
+Basic chart
+
+Phase 2
+
+Date filtering
+
+Derived data (moving average)
+
+Checkpoint:
+👉 Derived state should not be stored.
+
+Phase 3
+
+Comparison mode
+
+Custom polling hook
+
+Phase 4
+
+Memoized selectors
+
+Performance profiling
+
+Lazy loaded chart components
+
+
+
+*****Real-Time Interview Practice Platform
+
+      1.AI interviewer
+      2.WebRTC or Socket-based live mock interviews
+      3.Chat + Code editor
+      4.Save performance reports
+
+
+*****Multiplayer Quiz Platform
+
+     1.Live quiz rooms
+     2.Real-time leaderboard
+
+Timer sync
+
+Admin create quizzes
+
+AI generate questions
+
+
+
+ 

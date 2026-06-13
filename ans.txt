@@ -1,0 +1,537 @@
+Project : reel project
+              pioano
+
+
+es--5
+ 
+
+function statement
+function expression
+anonymous function
+
+es -6
+ fat arrow function
+fat arrow with implicit return
+fat arrow fn with implicit return with one param
+
+
+
+Javascript : 
+
+
+
+two type of loop 
+ 
+entry loop 
+start cond . kaha tak  chalana hai , kesa chalana hai
+
+
+ exist loop 
+
+"5" + 1 // "51" → number converted to string
+"5" - 1 // 4 → string converted to number
+true + 1 // 2
+null + 1 // 1
+undefined + 1 // NAN
+
+For each return nhi kar ta
+map , filter return karta hai
+
+Number.MAX_SAFE_INTEGER
+
+What is scripting language
+
+bigint : 123321n;
+var : it is function scope
+let : block scope
+const : block scope
+
+execution content for global function
+
+first phase : memory allocation 
+  1. first we allocate the memory for the variable and function in the global function 
+second phase : exuction phase
+  2. in the exection phase actual value will assign to the variable. 
+
+exuction content local function
+
+same will happens with the local function .
+
+two type of memory :
+ stack : we store parimitive datatype in this 
+ heap : we store non-perimitive datatype in this
+ note : non-perimitive data variable name store in the stack and data store in heap
+
+== , === : it work on the reference
+
+
+var cont , let are access modifier
+
+logic hoisted and techincal hoisted
+
+1.alert()
+2.console.log()
+3.prompt() : prompt se jo bhi logo bo string bana jayega
+4.console.error()
+5.console.warn()
+5.console.info()
+5.console.dir()
+6. `` String template
+7.console.table()
+8.console.group()
+9.console.groupEnd()
+9.console.time()
+10.console.timeEnd()
+11.console.clear()
+12.typeOf()
+
+Statement : A statement perfroms an action - like declaring a variable or writing a loop.
+Expression : An Expression produces a value.
+String :
+
+1.splice()
+touppercase
+tolowercase
+
+2.split('')
+3.join('')
+4replace('','')
+5.replaceAll()
+6.includes()
+7.trim()
+
+datatype :
+
+primative and refernce datatype
+
+1.float
+2.number
+3.string
+4.boolean
+5.null
+6.array
+7.object
+8.Symbol
+9.undefined
+
+Operators 
+
+1.Arithametic Operators
+   +,-,*,/,%,**
+
+2.Assignement Operators
+  = += -= *=
+
+3.Comparision Operators
+   ==,===,!=,!==,>,<,>=,<=
+
+4.Logical Operators
+   && , || , !
+
+5. Ternary Operator
+    condition ? doThis : doThat
+
+6. Spread Operator 
+
+let arr = [1,2,3,4,5,6]
+let arr1 = [...arr]
+
+7. Rest Operator
+
+function abcd(...args){
+
+}
+
+abcd(1,2,3,4,5,6,7)
+
+8.Nullish Coalescing Operator
+
+null ?? conlog.log("Hy");
+
+10. Opational chaining
+
+let obj = {
+  name : "adarsh"
+  surname : {
+        sf : "Singh"
+        sb:"Ad"
+}
+}
+
+obj?.na?.first 
+
+Hoisting 
+
+Hoisting ka matlab hai ki variable ko banane se pahle bhi use kiya  ja sakta hai
+
+console.log(b)
+var b = 12;
+
+let  b = 12 : it will show the error 
+temporary dead zone
+
+abcd();
+function abcd(){
+ console.log("Hello");
+}
+
+Linking javascript File
+
+1.<script defer src="script.js" />
+
+// Practise 
+
+ typeof Array : Object
+ typeof Object : object
+ typeof null : object 
+ typeof  undefined : object
+ 
+ 12 + " Harsh" : '12Harsh'
+  0/0 : NAN
+  Number("abc") : NAN
+  undefined  + 1: NAN
+  1/ 0 : Infinity 
+
+typeOf  vs instanceOf
+
+arr instanceOf Array
+
+ String Operator
++ (concatenation)
+ 
+Falsy :
+
+1. 0 ,"",false,NAN, null,undefined,document.all
+
+Truth : 
+
+parseInt()
+isNAN()
+arguments
+
+a();
+function a()
+{
+}
+
+Rest
+function abcd(a,b,...c){
+  clg(a,b,c)
+}
+abcd(1,2,3,4,5,6,7);
+
+parameters in javascript - [required,destructured,rest,default]
+
+function abcd({name,age}){
+clg(name,age);
+}
+abcd({name:"harsh",age:27})
+
+arguments in javascript : (Positional,default,spread)
+
+Spread:
+abcd(..arr)
+
+Classic Function , Nested Function (,Scope Chain,)
+
+(function (){
+
+})();
+
+Fat arrow function , anonymous function , Higher order, callback,
+First class , pure function, impure function
+
+closure , scoping rule
+
+
+Array : 
+ 1. push , pop , shift, unshift,indexOf,array destructing, filter,
+some,map,reduce,spread opertor,slice,reverse,sort, join , tostring
+
+arr.sort((a,b) => b-a)
+
+Object : 
+obj['name'] , obj.name,delete.obj.name
+
+timing Events - setTimeout() , setInterval(), clearTimeout , clearInterval
+Operation in objects : [freeze , seal , destructuring , object methods,ThisKeyword]
+
+THIS Keyword
+
+this ek aisa keyword hai jiski value dyanmic hai
+
+global : this : window
+function : this : window
+object make fuction inside it : this : object
+object make arrow function : this : window  
+arrow function value apne parent se leta hai 
+
+
+some() , every() ,
+
+let names = ["dhaneshwar","om","shanti","fuck ankur"]
+names.some(function(val){
+  return val.length > 3;
+names.every(function(){
+  return val.length > 3;
+})
+})
+
+let user = {
+  name : "harsh",
+  age : 27,
+  email : "darshssingh.h"
+}
+Object.freeze(user);
+Object.seal(user);
+
+let {city} = obj.user.address
+
+let obj = {
+ name : "chatur"
+address : "rahul"
+camerman : {
+naam : "rahul"
+}
+}
+
+let obj2 = {..obj}
+
+obj2.name = "devansh"
+obj2.camerman.naam = "farhan"
+
+
+spread operator copy first scope infomation
+
+
+EVENT Loops
+
+Callstack 
+sidestack : Low Priority :  callback Queue : Onclick Event
+                Higher Priority :	 priority Queue : Promise 1,try catch,finally
+                 web api : Settimeout , DOM , fetch
+
+DOCUMENT OBJECT MODEL
+
+
+Dom 4 Pillars : 
+1. Selection of the element
+2.Changing HTML
+3.Changing CSS
+4.Event Listeners
+
+document.querySelector("h1")
+h1.innerHTML = "I am Batman'
+h1.style.color = 'red'
+e.currentTarget()
+
+h1.addEventListerner('keydown',function(){
+
+}
+)
+
+getElementsByClassName('class') : it return HTML collection
+querySelectorAll : it return nodelist
+queryElementById
+textContent
+
+Rondomness in js
+
+var a = Math.random()
+var b = Math.floor(a)
+console.log(a)
+
+document.createElement()
+main.appendChild(div)
+main.removeChild(div)
+
+childNodes[3]
+
+setTimeOut   - delay impelement akrne ke liye code me
+
+setTimeout(function(){
+    console.log('hello')
+},1000)
+setInterval -
+
+setInterval(function(){
+  console.log("hello")
+})
+clearInterval() 
+
+
+OBJECT ORIENTED PROGRAMMING
+
+1.new ka matlab blank object
+2.by default method in class come in shared memory
+
+Class Remote{
+
+    contructor(product,price,color){
+     this.product = product
+     this.price = price
+     this.color = color
+  }
+  powerOn(){
+    console.log('The machine is off now")
+  }
+}
+
+Remote.prototype.charge = function(){
+console.log("Hello")
+   }
+
+
+let remote1 = new Remote("Lenevo",2300,"grey");
+let remote2 = new Remote("Daikin,13200,"white");
+
+
+Ek function mein this ki vlaue window naa ho par kio aur object ho tab app use kr skte ho call apply bind ka
+
+Class expression : In this hosiating is not possiable
+
+
+let Animal = class{
+  constructor(){
+    this.name = "Dodo";
+    this.breed = "dog";
+  }
+};
+
+let ans1 = new Animal();
+
+
+inheritance
+
+class Animal(){
+
+
+
+}
+
+class kekda extends Animal
+{
+   
+  constructor(){
+  this.leg= 8;
+ }
+ susu(){}
+
+}
+
+
+Getter and Setter : 
+
+Class Animal {
+  
+  constructor(){
+  this._age = 12;
+  }
+  set age(val){
+  if(val < 0){
+  console.log()
+   return;
+  }
+  this._age = val;
+  return this._age;
+   }
+  get age(){
+   return this._age;
+  }
+}
+
+let a1 = Animal();
+a1.age
+
+
+Contructor : 
+
+function User(){
+  this.name = "harsh"
+}
+
+let ans1 = new User()
+
+Aynsc Javascript 
+
+js - single threaded 
+
+
+callback : ek function jo turant nhi chalega . ya jab koi kaam complete
+               hoga
+
+
+Introduction to error Handling 
+
+common type of error in javascript : [runtime error, syntax error, Logical error]
+
+Error Object : [name error , stack error , error message]
+
+try{
+
+   let a = 12
+   console.log(a.age.name)
+
+}
+catch(err){
+   console.log(err.name , err.stack,err.message);
+}
+
+new Error("Something went wrong")
+
+localStrorage.setItem("name",JSON.Stringfy(arr))
+var lsd = localStorage.getItem("name")
+let ans = JSON.parse(lsd);	
+localStorage.removeItem("name")
+
+Promise : It return Promise object.
+
+A Promise is a JavaScript object that represents a future value.
+
+Promise states
+
+pending
+
+fulfilled
+
+rejected
+
+fetch() is a Web API function that makes HTTP/network requests.
+👉 fetch is NOT a Promise itself
+👉 It RETURNS a Promise
+Promise = container for async result
+
+fetch = tool that performs async network work
+fetch → does the work
+
+Promise → tracks result of the work
+
+🔹 What is async / await?
+async / await is syntax sugar built on top of Promises.
+👉 It does NOT replace Promises
+👉 It just makes Promise-based code look synchronous
+🧠 Key Facts (MEMORIZE)
+async makes a function return a Promise
+await pauses execution of that function until the Promise resolves
+await can be used only inside async functions
+
+async always returns a Promise
+
+Rule 2: await does NOT block JS
+It only pauses that function
+Other code keeps running
+
+async/await is syntactic sugar over Promises that allows writing asynchronous code in a synchronous style, while .then() and .catch() use chaining.
+
+REACT : 
+ 1.named export
+
+card work
+condition rendering
+usestate : with boolean value 
+usestate : with object value 
+usestate : with array like add , deletion and updation
+
+charm 
+hadler
+

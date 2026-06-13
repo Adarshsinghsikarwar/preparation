@@ -1,0 +1,25 @@
+gasp : 
+      1 . stagger
+      2 . repeat : 1 mean repeat itself ones again and -1 for infinite
+      3 . yoyo : true mean repeat it go back infinite.
+      4 . timeline 
+
+ScrollTrigger :
+      1 . scroller
+      2 . trigger
+      3 . markers  : true
+      4 . start : "top 50%"
+      5 . end : " top 70% "
+      6 . scrub : to repeat the animation . head , if you return back it again animate in back . value : true ya 1 to 5
+      
+
+locoMotive: 
+      1. data-scroll for element 
+      2 data-scroll-speed = '10' for element 
+      3. data-scroll- direction : "horizontal" for element 
+      4. lerp 0 to 1 for parent
+
+locoMotive With scrollerTrigger :
+    1. we have to something like this.
+    2. we have to search on google for this.
+    3. locoMotive ScrollerTrigger codepen.

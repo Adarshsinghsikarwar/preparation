@@ -1,0 +1,116 @@
+1. xml is use in react to make user defined tag.
+2. babel is a converter that convert the use written javascript code of any version
+   to browser readable version of javascript code
+3. import and export are use to exchange data into different file.
+
+4.why are we use npm install. just because to install all module that need
+ to run the react file. these module are present in package .json file in 
+ react folder . this will install to folder in your react folder. first one is node_module
+ second is package -lock.json
+
+5. function call replace by it return value; example . when we render the App in main jsx
+    then it call the app . and app return it value
+6. <fragment> </fragment> tag. 
+
+7. two way binding is just for form element 
+
+8. npm i nanoid -- this will give us a random id 
+
+9.inline css in react : style = { { color : "red"}}
+
+10. react hook form
+
+11. npm i react-toastify = this is something . which will provide some functionality
+                                       like alert , notification
+
+12. API context :it is use to send data directly to it grand child or so on.
+                         for that we have to make all the data of application in seprate
+                         file. the export the data. where we need . data . import the data
+                         into that file
+13. API Context = work on higher order components
+14. higher order components : which take components as props and return a components.
+   is called higher order components;
+
+15. how to install routing in react : npm i react-router-dom
+
+16. we are not use anchor Tag to add link in react.
+17. we use Link Tag
+
+18. NavLink is use to give style to the click link . but we can give the style to 
+     link tag in react
+
+19. In static routing . we  was not abled to pass the data. for that we have to use 
+     dynamic rounting
+
+20. the connect between fronted and backend connected. the whole process 
+is called as ajax; instead of this we use json to store data.
+21 . fetch and axois is partical implemention of ajax
+22. fronted request .the data nad backend respond .
+23. API is the berrier between fronted and backend
+
+24. npm i axios
+
+25. creating in react called (mounting)
+26. deleting in react called (unmounting)
+27. update- component me change aana
+28. component do three thing in react , first one come in view,
+      second do some work, third delete the component
+29. mount ,update and unmount . this whole is called life cycle of component
+      we use useEffect to maintain the life cycle
+30. useEffect also called the useEffect hook
+31. useEffect call aotomatically when is create or delete
+32. update me - delete the component and the creation of component o rendering 
+     of the component 
+33. dependiency array stop rendering of whole component , it only
+      update the change part . not whole component
+
+33. how can we install api : npm install json-server
+
+34. to json file : npx json-server db.json
+35.to run json file : nodemon json-server db.json
+
+// REDUX
+1.Store :  collection of all data from different reducers.
+2. useSelector : it is use to display all the data store in 
+store . to the react components.
+3. useSelector : only read the data. it can not update 
+the data
+
+action : it is use to change the data .
+5. when we want to change the aysc code . we need 
+action use change this data. like change in api data 
+ called async change.
+
+6. reducer/splice: it is update the store with newdata
+36.this is how we can install redux toolkit : npm install @reduxjs/toolkit react-redux
+37. inside slice action are sync. we cannot call api inside the reducers
+38. function call and action dispatch hote hai
+39. hook only use in react component
+40 . that why we can't use react hook in action of redux.
+       that why we take function inside function in action file .
+41. if we want to access data in app . for that we have to use useSelector
+
+42 . npm i react-infinite-scroll-component
+43 . we have two type of lazy loading 
+     1 . component lazy loading
+     2 . data lazy loading
+
+44. whenever use infinity scroll . in style. just avoid hidden and height type of shit
+45 . usememo and usecallback,react.memo
+
+46.useref ek tharike ka document.queryselector hota hai react ka
+   . but usse use kam karna chahiye. kiu ki react me vitual dom hota hai
+47. npm install styled-components
+
+48. how can we optimise the react app.
+   1 . lazy loading  : it is also knownas dynamic import
+    2 suspense fullback
+    3. useMemo/ usecallBack
+    4. useEffect
+    5.Relevant route
+    6. we can lazy load the image : in img tag we get lazy
+
+49. react helmet are use to optimize seo performance
+
+50 . Dependency Injection : It is second name of API Context
+

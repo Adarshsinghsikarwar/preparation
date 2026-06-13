@@ -1,0 +1,150 @@
+1. Node js runs javascript code outside the browser.
+2. v8 is use to run the javascript on brower.
+3. Node js is made on v8. to run the javascript code 
+   to outside the browser.
+4.LTS = Long term support
+5.package :  resuable pieces of code
+5. Node provide its own enviroment with API(like fs,http ,etc).
+   when we run js code outside the browser
+6. node module contain all the code . of npm package
+7. package.json told us which package we have unistalled
+8.package-lock.json is for system
+9. http is a module
+10. module : built-in functionalities provided by Node.js(like http, fs,path)
+11.what is server : server is machine which is programmed
+12. why we don't use HTTp module directly
+     ans : "verbose and repetitive" , "no rounting middleware,or extra features", "Hard to manage large application"
+13.that by we use express.
+   ans : "Lightweight , fast Node frameWork","Simplifies server creation and rounting"
+14.Create a /api  : app.get('/',(req,res) => res.send("Hello world");
+15. What is request : object contaning details of client request
+                                 URL , headers ,query,body,etc
+                                 req.body , req.query,req.params
+                                 req.header & req.cookies : we take auth data in this
+
+16. What is response :  object used to send data back to the client 
+                                    Method : res.send() , res.json(), res.status()
+
+17.  API : Application Programming Interface ) is a way for two application to communicate
+              with each other. 
+              it allows one software to request data or service from another
+              how the communication happens does'nt matter - no strict rule or structure needed
+
+18. Rest Api : Rest (Representational state transfer) is a type of api that follows  specific rule and guidlines for communcation
+                     it is uses HTTP methods(Get ,POST ,PUT ,DELETE) for communication
+                     it define fixed standard on how requests and reponses should be structured
+
+19.npx nodemon server.js
+20 npm : node package manager
+21. npx : node package executor
+
+22. ways to send Data in Requests
+      . req.body
+        . hidden in the request payload - best for larger or sensitive or complex data like passwords
+        . typically used in POST , PUT , PATCH requests
+
+      . req.query
+       .Data sent in the API after ? as key -value pairs.
+       .Good for small optional params , but should not be used complex or sensitive data
+       . Example : Get / seacrh?gender = male & age = 24
+
+       .req.params
+        .Data sent as part of the api
+        . x.com use req.params for showing user profile
+        . Example : Get / user/ankur_bit_io
+        . Accessed as req.params.username
+
+23. What is Schema : 
+       . Schema ensure data consistency and validation
+       .A blueprint / structure for how data should inside look a database collection
+       . Define fields , their types , and validation rules
+
+24. what is model
+         . Model make it easy to perform opeartion (create , read , update , delete )on the corresponding collection
+         .Used to perform CRUD operation
+
+25. npm moongo 
+      npm i dotenv
+
+26. when are we deploy our project with the help of of aws . we have only three thing , ssystem , , how many cpu do you want , how much ram do you want. 
+     but we don't have secondary option
+27. for the secondary memory . we need cloud strorage provider. to store data of website
+28. when will you use it . it will return a url. in future you want to access data. with the help of the given url .you can again access the data
+
+29. npm i multer. for form data
+
+30. when api return data in status 201 . it mean creation of data
+
+31. npm install imagekit
+32. image kit is a cloud storage provider
+
+33. npm i cors : this for make connect b/w fronted and backend
+34. middleware : req ke data ko modifie kr skte hai
+                          response send kr skte hai
+     app
+       |   
+       |   Either we can add middle ware b/w app and router
+       Router
+        |
+        |    Either we can add middle ware b/w Router and api
+        api
+
+35 . type of middleware in express
+       application-level middleware : this middleware come b/w app and router
+       router-level middleware : this middleware come b/w router and api
+       error-handling middleware : 
+       built-in middleware
+       third-party middleware
+       custom middleware
+
+36. when we request to the server for the data how will he know. which user request the data
+      : with the help of authentication 
+    when user create account on any platform: then server create a token for the user
+
+37. npm i jsonwebtoken
+
+38. npm i cookie-parser : to store 
+
+39. auth have four part 
+    1. validation : check the format of data is correct or not
+    2. verfication : check the give data . is user data or not
+    3. authentication : user kon hai[request kis user ki hai] . this process called as authentication 
+    4. authorization : ek user ke pass kiya -kiya right hai
+
+image kit password : Adarshsingh#12345
+
+40. we can use a package to give unique name to imagekit file : npm i uuid
+41.LLM(Large Language model ): it is a program. by default llm model do not remember previous conversation
+42 . Ai memory: 
+     1. short term : it is text based
+     2. long term : vector based
+
+43 web socket : it is a protocal .we implement with the help of socket.io
+     first client have to do request. then server would send the response. 
+     server can't send data with his side. without any request
+44. it is bidirectional : here server and client both send the request to each other
+45 . persitent connection : this connection will not break
+46. Real-time and Lower latency
+47. npm install socket.io
+48. open postman then select socket.io after that run localhost:3000
+49. websocket is a protocal and socket.io is a library
+49. websocket is a protocal . we implement it with the help of socket.io. which a library
+49. socket.io  use websocket . but some reason. if websoket is not woking it will sift to httplong-polling and webtransport
+50 . express based on client and server communication
+51. socket.io = is event based communicaton . single user
+52. io =  agar kahi milta hai uska matlab pura server
+53. socket matlab single user
+54. event in socket.io
+     1. in-biult events : two hote hai 
+         1. connection ek biult in hota hai
+         2. disconnected ek hota hai
+     2. custom Event
+
+55. on = event listen kiya ja rah hai
+56. emit = event fire karna
+    
+57. fir(emit) client = listener(on) server
+58. listener(on) client = fire(emit) server
+
+59 . how can we install socket io in fronted : npm install socket.io-client
+
