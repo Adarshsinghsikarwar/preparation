@@ -1,16 +1,11 @@
-Project : reel project
-              pioano
-
-
 es--5
- 
 
 function statement
 function expression
 anonymous function
 
 es -6
- fat arrow function
+fat arrow function
 fat arrow with implicit return
 fat arrow fn with implicit return with one param
 
@@ -58,9 +53,9 @@ exuction content local function
 same will happens with the local function .
 
 two type of memory :
- stack : we store parimitive datatype in this 
- heap : we store non-perimitive datatype in this
- note : non-perimitive data variable name store in the stack and data store in heap
+ stack : we store primitive datatype in this 
+ heap : we store non-primitive datatype in this
+ note : non-primitive data variable name store in the stack and data store in heap
 
 == , === : it work on the reference
 
@@ -184,7 +179,9 @@ Linking javascript File
  typeof Array : Object
  typeof Object : object
  typeof null : object 
- typeof  undefined : object
+ typeof  undefined : undefined
+ typeof function(){} : function
+ 
  
  12 + " Harsh" : '12Harsh'
   0/0 : NAN

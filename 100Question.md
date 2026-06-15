@@ -1,3 +1,5 @@
+MongoDB (20 Questions),l,l;
+
 1. Explain the aggregation pipeline and its stages
 
    > The aggregation pipeline is a powerful framework in MongoDB that allows you to process and transform data in a collection.
@@ -53,52 +55,139 @@
 10. Explain change streams in MongoDB.
     > inside mongodb it is a real-time listener system. you can check all live changes inside the collection of database.
 
-MongoDB (20 Questions)
 
-1.Explain the aggregation pipeline and its stages.
-2.How does indexing work in MongoDB, and what are compound indexes?
-3.What’s the difference between find(), findOne(), and aggregate()?
-4.How do you optimize MongoDB queries for performance?
-5.What is schema design and how do you model relationships in MongoDB (1:1, 1:N,
-N:N)?
-6.Explain data validation and how to enforce it in MongoDB.
-7.What are transactions in MongoDB and when would you use them?
-8.What is a capped collection?
-How does MongoDB handle concurrency?
-9.Explain change streams in MongoDB.
-10.What’s the difference between populate() and $lookup?
-11.How do you perform pagination in MongoDB efficiently?
-12.What is the use of the $facet stage?
-13.How does MongoDB handle horizontal scaling?
-14.Difference between embedded documents vs. referenced documents.
-15.How do you back up and restore a MongoDB database?
-16.How can you enforce uniqueness on a field?
-17.What are MongoDB Atlas Triggers?
-18.What is TTL indexing and when would you use it?
-19.How do you monitor and profile MongoDB queries?
+11. What’s the difference between populate() and $lookup?
+> populate() is a Mongoose method that automatically replaces referenced document IDs with the actual documents by fetching data from another collection.
+> $lookup is an aggregation stage in MongoDB that performs a left outer join with another collection and combines matching documents into the result.
+
+12. How do you perform pagination in MongoDB efficiently?
+> Pagination is the process of dividing a large amount of data into smaller chunks (pages) and fetching only a limited number of records at a time.
+
+13. What is the use of the $facet stage?
+> $facet is an aggregation stage in MongoDB that allows multiple aggregation pipelines to run in parallel on the same input documents and returns all the results in a single output.
+
+14. How does MongoDB handle horizontal scaling?
+> Horizontal scaling in MongoDB is achieved through sharding, which involves distributing data across multiple servers (shards) to handle large datasets and high throughput. Each shard contains a subset of the data, and a shard key is used to determine how data is distributed among the shards. This allows for increased capacity and performance as the dataset grows.
+
+15. Difference between embedded documents vs. referenced documents.
+> Embedded documents are stored directly within the parent document, allowing for faster read operations and easier data retrieval. However, they can lead to larger document sizes and may not be suitable for relationships that require frequent updates or have many related documents.
+> Referenced documents, on the other hand, store only the reference (usually an ObjectId) to the related document in another collection. This approach allows for more flexibility and normalization of data.
+
+16. How do you back up and restore a MongoDB database?
+> To back up a MongoDB database, you can use the `mongodump` utility, which creates a binary export of the database. You can specify the database name and output directory for the backup. To restore a MongoDB database, you can use the `mongorestore` utility, which imports the data from the backup files into the specified database.
+
+17. How can you enforce uniqueness on a field?
+> You can enforce uniqueness on a field in MongoDB by creating a unique index on that field. This ensures that no two documents in the collection can have the same value for that field. You can create a unique index using the `createIndex()` method with the `unique` option set to `true`.
+
+18. What are MongoDB Atlas Triggers?
+> MongoDB Atlas Triggers are serverless functions that automatically execute in response to specific events in your MongoDB database, such as insert, update, or delete operations.
+
+19. What is TTL indexing and when would you use it?
+> TTL (Time-To-Live) indexing in MongoDB allows you to automatically remove documents from a collection after a specified amount of time. This is useful for scenarios like caching, logging, or storing temporary data that should not persist indefinitely.
+
+20. How do you monitor and profile MongoDB queries?
+> You can monitor and profile MongoDB queries using the `explain()` method, which provides detailed information about how a query is executed, including the query plan, index usage, and execution time. Additionally, you can use MongoDB's built-in monitoring tools like MongoDB Atlas or the `mongostat` and `mongotop` utilities to track database performance and query activity in real-time.
 
 
 Express.js (20 Questions)
 1.Explain middleware and the types of middleware in Express.
+ > a middleware is simply a function that runs between receiving a request and sending a response.
+  - Application-level middleware: app.use(req, res, next) => {} , loggging, error handling.
+  - Router-level middleware: router.use(req, res, next) => {} Middleware only for a group of routes.
+  - built-in middleware: app.use(express.json() ) => {} , for parsing JSON request bodies.
+  - Error-handling middleware: app.use((err, req, res, next) => {})
+  - third-party middleware: like cors, helmet, morgan etc.
+
 2.How does request and response flow in Express?
+
+  > Express receives a request, passes it through middleware, finds the matching route, performs business logic (and database operations if needed), creates a response, and sends that response back to the client.
+
 3.What is the use of next() in Express?
+
+   >next() is a function that tells Express, "I'm done processing this request; please continue to the next middleware or route handler."
+
 4.How do you implement global error handling?
+   
+   > Catch uncaught exceptions & promise rejections – prevent crashes.
+   - Log errors (with stack traces, user context, etc.) to a monitoring service.
+   - Send standardized responses to the client (or show a fallback UI).
+   - Avoid exposing internal details in production.
+
 5.How do you structure a scalable Express application?
+
+   > A scalable Express application is structured so that each part has a single   responsibility.
+   - models
+   - repositories
+   - services
+   - controllers
+   - routes
+   - middlewares
+   - utils
+   - config
+   - tests 
+
 6.How do you secure an Express API (rate limiting, headers)?
+  
+   > To secure an Express API, you can implement rate limiting to prevent abuse, use security headers (like Content Security Policy, X-Frame-Options), enable HTTPS, validate and sanitize input, and use authentication and authorization mechanisms (like JWT or OAuth).
+
 7.Explain route parameter vs. query parameter.
+
+   > Route parameters are part of the URL path and are used to capture values from specific segments of the URL. For example, in the route `/users/:id`, `:id` is a route parameter that captures the user ID from the URL.
+   > Query parameters are appended to the end of the URL after a `?` and are used to pass additional data to the server. For example, in the URL `/users?id=123`, `id=123` is a query parameter that can be accessed on the server side.
 8.What’s the role of CORS in Express and how to configure it?
+   > CORS (Cross-Origin Resource Sharing) is a security feature implemented by browsers to restrict web applications from making requests to a different domain than the one that served the web page. In Express, you can configure CORS using the `cors` middleware, which allows you to specify which origins are allowed to access your API, as well as other options like allowed methods and headers. This helps prevent unauthorized access to your API from other domains.
+
 9.How do you handle file uploads?
+   > To handle file uploads in Express, you can use middleware like `multer`, which makes it easy to process multipart/form-data requests. You can configure `multer` to specify the destination for uploaded files, set limits on file size, and define how files should be named. Once configured, you can use it in your route handlers to access the uploaded files and perform any necessary processing or storage.
+
 10.How would you implement logging in Express?
+   > To implement logging in Express, you can use middleware like `morgan`, which provides a simple way to log HTTP requests. You can configure `morgan` to specify the format of the logs and where they should be stored (e.g., console, file, or a logging service). Additionally, you can create custom middleware to log specific events or errors in your application, and integrate with monitoring tools for more advanced logging and alerting capabilities.
+
 11.What is the use of express-validator?
+
+   > `express-validator` is a middleware for Express that provides a set of validation and sanitization functions to validate and sanitize user input. It helps ensure that the data being processed by your application meets certain criteria, such as being of the correct type, having a specific format, or falling within a certain range. This can help prevent security vulnerabilities like SQL injection and improve the overall robustness of your application by ensuring that only valid data is processed.
+
 12.How do you prevent SQL/NoSQL injection in Express?
+
+   > To prevent SQL/NoSQL injection in Express, you can:
+   - Use parameterized queries or prepared statements to ensure that user input is treated as data rather than executable code.
+   - Validate and sanitize all user input using libraries like `express-validator` to ensure that it meets expected formats and types.
+   - Avoid constructing queries by concatenating strings with user input, as this can lead to injection vulnerabilities.
+   - Implement proper error handling to avoid exposing sensitive information in error messages that could be exploited by attackers.
+
 13.What is Helmet and how does it help with security?
+   > Helmet is a collection of middleware functions for Express that helps secure your application by setting various HTTP headers. It can help protect against common web vulnerabilities such as cross-site scripting (XSS), clickjacking, and MIME-sniffing attacks. By using Helmet, you can easily configure security-related headers like Content Security Policy, X-Frame-Options, and X-XSS-Protection, which can enhance the overall security of your Express application.
+
 14.How do you handle role-based authorization in Express?
+
+   > To handle role-based authorization in Express, you can create middleware that checks the user's role before allowing access to certain routes or resources. This middleware can be implemented by verifying the user's authentication token (e.g., JWT) and checking the associated roles against the required roles for the route. If the user has the necessary permissions, the request can proceed; otherwise, you can return an appropriate error response (e.g., 403 Forbidden).
+
 15.What are virtual routes and when are they useful?
+   > Virtual routes in Express are routes that do not correspond to actual endpoints but are used to group related routes together. They can be useful for organizing your application's routing structure and applying middleware to a group of routes without having to repeat the middleware for each individual route. For example, you could create a virtual route for all user-related routes (e.g., `/users`) and apply authentication middleware to that virtual route, ensuring that all user-related routes require authentication without having to specify it for each route separately.
+
 16.Difference between synchronous and asynchronous middleware.
+   > Synchronous middleware executes in a blocking manner, meaning that the next middleware or route handler will not be called until the current middleware has completed its execution. Asynchronous middleware, on the other hand, allows for non-blocking execution, meaning that the next middleware or route handler can be called while the current middleware is still processing. This is typically achieved using callbacks, promises, or async/await syntax in JavaScript. Asynchronous middleware is often used for tasks that involve I/O operations, such as database queries or API calls, to prevent blocking the event loop and improve performance.
+
 17.How do you optimize performance in Express apps?
+   > To optimize performance in Express apps, you can:
+   - Use middleware efficiently by only applying it to routes that need it.
+   - Implement caching strategies to reduce the load on your server and improve response times.
+   - Use a reverse proxy like Nginx to handle static assets and load balancing.
+   - Optimize database queries and use connection pooling to improve database performance.
+   - Minimize the use of synchronous code and leverage asynchronous programming to prevent blocking the event loop.
+   - Use compression middleware to reduce the size of responses sent to clients.
+   - Monitor and profile your application to identify and address performance bottlenecks.
 18.What is a proxy in Express and how to set it?
+
+   > A proxy in Express is a server that acts as an intermediary for requests from clients seeking resources from other servers. It can be used to forward requests to another server, handle load balancing, or provide additional security. To set up a proxy in Express, you can use the `http-proxy-middleware` package, which allows you to easily create a proxy middleware that forwards requests to a specified target server. You can configure the proxy middleware with options such as the target URL, path rewrites, and additional headers as needed.
+
 19.What is the use of app.locals and res.locals?
+
+   > `app.locals` is an object that is available throughout the lifetime of the application and can be used to store variables or functions that you want to be accessible in all parts of your Express app. It is typically used for application-level data or configuration.
+   > `res.locals` is an object that is specific to each request and response cycle. It is used to store data that you want to pass from middleware to the next middleware or route handler during the processing of a request. This can be useful for passing user information, error messages, or any other data that needs to be available for the duration of the request.
+
 20.How can you implement request tracing in Express?
+   > To implement request tracing in Express, you can use middleware to generate a unique identifier (e.g., a UUID) for each incoming request and attach it to the request object. This identifier can then be included in log messages and sent to monitoring tools to track the flow of requests through your application. You can also use libraries like `cls-hooked` or `async_hooks` to maintain context across asynchronous operations, allowing you to trace requests even when they involve multiple asynchronous calls. Additionally, integrating with distributed tracing systems like OpenTelemetry can provide more comprehensive tracing across microservices and external dependencies.
 
 React.js (30 Questions)
 
