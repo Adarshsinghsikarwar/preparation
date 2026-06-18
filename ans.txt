@@ -266,9 +266,10 @@ arrow function value apne parent se leta hai
 
 some() , every() ,
 
-let names = ["dhaneshwar","om","shanti","fuck ankur"]
+let names = ["dhaneshwar","om","shanti","ankur"]
 names.some(function(val){
   return val.length > 3;
+
 names.every(function(){
   return val.length > 3;
 })

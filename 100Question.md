@@ -134,6 +134,7 @@ Express.js (20 Questions)
 
    > Route parameters are part of the URL path and are used to capture values from specific segments of the URL. For example, in the route `/users/:id`, `:id` is a route parameter that captures the user ID from the URL.
    > Query parameters are appended to the end of the URL after a `?` and are used to pass additional data to the server. For example, in the URL `/users?id=123`, `id=123` is a query parameter that can be accessed on the server side.
+
 8.What’s the role of CORS in Express and how to configure it?
    > CORS (Cross-Origin Resource Sharing) is a security feature implemented by browsers to restrict web applications from making requests to a different domain than the one that served the web page. In Express, you can configure CORS using the `cors` middleware, which allows you to specify which origins are allowed to access your API, as well as other options like allowed methods and headers. This helps prevent unauthorized access to your API from other domains.
 
@@ -187,40 +188,133 @@ Express.js (20 Questions)
    > `res.locals` is an object that is specific to each request and response cycle. It is used to store data that you want to pass from middleware to the next middleware or route handler during the processing of a request. This can be useful for passing user information, error messages, or any other data that needs to be available for the duration of the request.
 
 20.How can you implement request tracing in Express?
-   > To implement request tracing in Express, you can use middleware to generate a unique identifier (e.g., a UUID) for each incoming request and attach it to the request object. This identifier can then be included in log messages and sent to monitoring tools to track the flow of requests through your application. You can also use libraries like `cls-hooked` or `async_hooks` to maintain context across asynchronous operations, allowing you to trace requests even when they involve multiple asynchronous calls. Additionally, integrating with distributed tracing systems like OpenTelemetry can provide more comprehensive tracing across microservices and external dependencies.
+   > To implement request tracing in Express, you can use middleware to generate a unique identifier (e.g., a UUID) for each incoming request and attach it to the request object. This identifier can then be included in log messages and sent to monitoring tools to track the flow of requests through your application. You can also use libraries like `cls-hooked` or `async_hooks` to maintain context across asynchronous operations, allowing you to trace requests even when they involve multiple asynchronous calls. Additionally, integrating with distributed tracing systems like OpenTelemetry can provide more comprehensive tracing across microservices and external dependencies. 
 
 React.js (30 Questions)
 
 1.Explain the React reconciliation algorithm.
+
+  > Reconciliation is the process React uses to compare the new Virtual DOM with the previous Virtual DOM and determine the minimum changes needed to update the actual browser DOM efficiently.
+
 2.What are controlled vs. uncontrolled components?
+  > A controlled component is a form element whose value is controlled by React state. React becomes the single source of truth for the input data.
+  > An uncontrolled component is a form element that manages its own state internally, and React accesses its value using a ref when needed.
+
 3.How does React handle context and why use it?
+  >Context is a React feature that allows data to be shared across multiple components without passing props manually through every level of the component tree (prop drilling).
+
 4.What are the common performance optimization techniques in React?
+  - React.memo() prevents a functional component from re-rendering if its props have not changed.
+  - useMemo() memoizes the result of a calculation and recomputes it only when its dependencies change
+  - useCallback() memoizes a function so that the same function reference is reused between renders.
+  - Code splitting loads only the JavaScript required for the current page, reducing the initial bundle size.
+
 5.How does memoization work in React (React.memo, useMemo)?
+   > Memoization is an optimization technique that stores (caches) previously computed values or component outputs so they can be reused instead of being recalculated or re-rendered unnecessarily.
+   > React.memo() is a Higher-Order Component (HOC) that prevents a functional component from re-rendering if its props have not changed.
+   > useMemo() caches the result of an expensive calculation and recomputes it only when its dependencies change.
+
 6.How does React handle batching of state updates?
+
+  > Batching is the process by which React groups multiple state updates together and performs a single re-render instead of re-rendering after each update.
+  > React collects several setState() calls and updates the UI once, making the application faster and more efficient.
+
 7.What are custom hooks and when would you use them?
+
+  > A custom hook is a JavaScript function whose name starts with use and that allows you to extract and reuse stateful logic across multiple components.
+  > Custom hooks let you write logic once and reuse it anywhere, avoiding code duplication.
+
 8.Explain lazy loading and code splitting in React.
+  > Lazy loading is a technique that delays loading a component until it is actually needed.
+  > Code splitting is a technique that breaks a large JavaScript bundle into smaller chunks so that only the required code is loaded when needed. This can be achieved in React using dynamic import() and React.lazy().
+
 9.What’s the difference between useEffect and useLayoutEffect?
+
+   > useEffect runs after React updates the DOM and after the browser has painted the screen.
+   > useLayoutEffect runs synchronously after React updates the DOM but before the browser paints the screen.
 10.How does React’s concurrent mode work?
+
+   > Concurrent Rendering is a React feature that allows React to prepare multiple versions of the UI and prioritize updates, making applications more responsive and preventing the UI from freezing during expensive renders.
+
 11.What is the virtual DOM and how does React use it?
+
+   > The Virtual DOM (VDOM) is a lightweight JavaScript representation of the real DOM. React uses it to efficiently determine what has changed in the UI and update only those parts in the actual DOM.
+
 12.How do you implement SSR (Server-Side Rendering) with React?
+
+  > Server-Side Rendering (SSR) is the process of rendering React components on the server and sending the fully generated HTML to the browser before the JavaScript bundle loads.
+
 13.Difference between lifting state and prop drilling.
+
+  > Lifting state is the process of moving state from child components to their nearest common parent so that multiple components can share and synchronize the same data.
+
+  > Prop drilling is the process of passing props through multiple intermediate components to reach a deeply nested component.
+
 14.What is suspense in React?
+
+  > Suspense is a React component that lets you display a fallback UI while waiting for asynchronous operations, such as lazy-loaded components or data, to finish loading
+
 15.How do you manage state in large applications (Redux, Context, Zustand)?
+
+  > Context API is a built-in React feature that allows data to be shared across components without prop drilling.
+  > Context API is a built-in React feature that allows data to be shared across components without prop drilling.
+  > Zustand is a lightweight state management library that uses hooks to create and manage global state with minimal boilerplate.
+
 16.How does hydration work in React with SSR?
+
+  > Hydration is the process by which React attaches event handlers and restores interactivity to the HTML that was pre-rendered on the server.
+  > SSR sends ready-made HTML to the browser, and hydration "wakes it up" so it behaves like a normal React application.
+
 17.How do you secure a React frontend?
+
+  > Securing a React frontend means protecting the application and its users from common vulnerabilities such as XSS, CSRF, token theft, insecure API calls, and exposing sensitive information.
+
+   > Important: Frontend security improves protection, but real security must always be enforced on the backend because frontend code is visible to users
+
 18.Explain error boundaries in React.
+
+   > Error Boundaries are React components that catch JavaScript errors occurring in their child component tree during rendering, lifecycle methods, and constructors, and display a fallback UI instead of crashing the entire application.
+
 19.How does React Router handle dynamic routes?
+
+   > Dynamic routes are routes that contain variable segments (parameters) whose values are determined at runtime. React Router uses route parameters to render different content using the same component.
+   > For example, a route defined as `/users/:id` can match URLs like `/users/123` or `/users/abc`, where `:id` is a dynamic segment that can be accessed within the component to fetch and display the appropriate user data based on the value of `id`.
+
 20.How do you handle access control (auth-guard) in React?
+
+   > An Auth Guard (Protected Route) is a mechanism that restricts access to certain pages or components based on a user's authentication or authorization status.
+
 21.How do you use useReducer and what is it best for?
+   > useReducer is a React Hook used to manage complex state logic by updating state through actions and a reducer function.
+   > It is best for scenarios where state transitions are complex or when the next state depends on the previous state, such as in form handling, managing multiple related state variables, or implementing a Redux-like state management pattern within a component.
+
 22.How do you handle WebSocket or real-time data in React?
+
+   > To handle WebSocket or real-time data in React, you can use the `useEffect` hook to establish a WebSocket connection when the component mounts and clean it up when the component unmounts. You can listen for messages from the WebSocket server and update the component's state accordingly to reflect real-time changes in the UI. Additionally, you can use libraries like `socket.io-client` for easier integration with WebSocket servers that support Socket.IO.
+
 23.What is the role of key in React lists?
+   > The `key` prop in React lists is a unique identifier that helps React identify which items have changed, been added, or removed. It allows React to optimize the rendering process by efficiently updating only the necessary components when the list changes. Using a stable and unique key (such as an ID) is important to ensure that React can correctly manage the list items and maintain their state across renders.
+
 24.Explain compound components pattern.
+   > The compound components pattern is a design pattern in React that allows you to create a set of related components that work together to manage state and behavior. It typically involves a parent component that holds the state and logic, and child components that consume the state and provide specific functionality. This pattern promotes better separation of concerns and makes it easier to manage complex interactions between components while keeping the API simple and intuitive for developers using the components.
+
 25.How does React DevTools work under the hood?
+   > React DevTools is a browser extension that allows developers to inspect the React component tree, view props and state, and analyze performance. Under the hood, it uses the React Developer Tools API to access the internal data structures of React components and render them in a user-friendly interface. It hooks into the React reconciliation process to track component updates and provides insights into how components are rendered and updated in real-time.
+
 26.What is the StrictMode in React and why use it?
+   > StrictMode is a tool for highlighting potential problems in an application. It activates additional checks and warnings for its descendants, such as identifying unsafe lifecycle methods, detecting unexpected side effects, and ensuring that components are resilient to future changes in React. StrictMode does not render any visible UI and does not affect the production build, but it helps developers write safer and more robust code during development.
+
 27.How would you implement theme switching in React?
+   > To implement theme switching in React, you can use the Context API to create a ThemeContext that holds the current theme state and a function to toggle between themes. You can then wrap your application in a ThemeProvider component that provides the theme context to all child components. Inside your components, you can consume the theme context to apply the appropriate styles based on the current theme and provide a UI element (like a button) to allow users to switch themes.
+
 28.How do you test React components (Jest, RTL)?
+   > To test React components, you can use Jest as the testing framework and React Testing Library (RTL) for rendering components and simulating user interactions. Jest provides a powerful and flexible testing environment, while RTL focuses on testing components from the user's perspective by encouraging best practices for writing tests that are maintainable and resilient to changes in the component's implementation. You can write tests to check if components render correctly, handle user interactions, and manage state as expected.
+
 29.How do you implement HOC (Higher-Order Components)?
+   > A Higher-Order Component (HOC) is a function that takes a component and returns a new component with enhanced functionality. To implement an HOC, you can create a function that accepts a component as an argument, wraps it in another component, and adds additional props, state, or behavior as needed. The HOC can then be used to enhance multiple components with the same functionality without repeating code. For example, you could create an HOC that adds authentication logic to a component, allowing you to easily protect multiple routes in your application.
+
 30.What is the role of forwardRef in React?
+   > `forwardRef` is a React function that allows you to pass a ref through a component to one of its child components. This is useful when you want to access the DOM node or a child component's instance from a parent component. By using `forwardRef`, you can create reusable components that can be easily integrated with other components that require direct access to their underlying DOM elements or instances, while still maintaining the encapsulation and reusability of the component.
 
 Node.js (20 Questions)
 1.What is the event loop in Node.js and how does it work?
