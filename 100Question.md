@@ -120,8 +120,8 @@ Express.js (20 Questions)
    - repositories
    - services
    - controllers
-   - routes
    - middlewares
+   - routes
    - utils
    - config
    - tests 
