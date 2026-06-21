@@ -22,6 +22,18 @@ const App = () => {
       setResults(filteredResults);
     }, 500);
 
+    const timer1 = setTimeout(async () => {
+      const res = await fetch(
+        `https://dummyjson.com/products/search?q=${query}`
+      );
+      const data = await res.json();
+
+      const filterResult = data.products.filter((item) =>
+        item.title.toLowerCase().includes(query.toLowerCase())
+      );
+      setResults(filterResult);
+    }, 500);
+
     return () => clearTimeout(timer);
   }, [query]);
 
