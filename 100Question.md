@@ -319,18 +319,75 @@ React.js (30 Questions)
 Node.js (20 Questions)
 1.What is the event loop in Node.js and how does it work?
 2.Explain the difference between process.nextTick() and setImmediate().
+
+   > process.nextTick() is a Node.js method that schedules a callback function to be executed immediately after the current operation completes, before the event loop continues to the next phase.
+
+   > setImmediate() is a Node.js method that schedules a callback function to be executed in the next iteration of the event loop, during the check phase.
+
 3.How does Node.js handle asynchronous I/O?
 4.What are streams and how do you use them?
+
+   > Streams are objects in Node.js that allow you to read or write data piece by piece (chunks) instead of loading the entire data into memory at once.
+
 5.How does clustering work in Node.js?
+
+   > Clustering is a technique in Node.js that allows you to create multiple worker processes to utilize all CPU cores and handle more requests simultaneously.
+
 6.Explain how you’d implement a caching layer in Node.
+
+   > Client Request
+           ↓
+    Check Cache (Redis)
+           ↓
+   Cache Hit? ── Yes ──> Return Cached Data
+           │
+           No
+           ↓
+   Fetch From Database
+           ↓
+   Store Result In Cache
+           ↓
+   Return Response
+
 7.How do you handle large file uploads efficiently?
+
+   > Receive the file as a stream.
+   > Process it chunk by chunk.
+   > Save it to disk or upload directly to S3.
+   > Validate file size and type.
+   > Handle errors and clean up partial uploads
+
 8.What are child processes and how are they used?
+
+   > A child process is a separate process created by a Node.js application to execute tasks independently from the main process.
+
 9.What is the role of buffers in Node.js?
+
+   > Buffers are objects in Node.js used to store and manipulate binary data directly in memory.
+
 10.How do you monitor and debug Node.js performance?
+
+   > I monitor Node.js performance by tracking CPU usage, memory consumption, event loop delays, response times, and errors. I use built-in tools like process, console.time() and the Node.js inspector, along with profiling and monitoring tools such as Chrome DevTools, Clinic.js, PM2, and APM solutions like New Relic or Datadog to identify bottlenecks and optimize performance.
+
 11.What are worker threads and when would you use them?
 12.Explain how you’d secure a Node.js application.
 13.How do you manage environment variables securely?
 14.What’s the difference between CommonJS and ES modules?
+
+   > CommonJS 
+   > use require for importing modules
+   > use module.exports for exporting modules
+   > Loading is synchronous
+   > File extension is .js (default)
+   > browser support is limited (requires bundlers like Webpack or Browserify)
+
+   > ES Modules
+   > use import for importing modules
+   > use export for exporting modules
+   > Loading is asynchronous
+   > File extension is .mjs (default)
+   > browser support is native (modern browsers)
+   
 15.How do you handle rate limiting in Node.js?
 16.How do you implement JWT authentication in Node.js?
 17.How does dependency injection work in Node?
