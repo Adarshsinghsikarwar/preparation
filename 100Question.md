@@ -327,7 +327,8 @@ Node.js (20 Questions)
 3.How does Node.js handle asynchronous I/O?
 4.What are streams and how do you use them?
 
-   > Streams are objects in Node.js that allow you to read or write data piece by piece (chunks) instead of loading the entire data into memory at once.
+   
+  > Streams are objects in Node.js that allow you to read or write data piece by piece (chunks) instead of loading the entire data into memory at once.
 
 5.How does clustering work in Node.js?
 
