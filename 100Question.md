@@ -180,7 +180,10 @@ Express.js (20 Questions)
    - Monitor and profile your application to identify and address performance bottlenecks.
 18.What is a proxy in Express and how to set it?
 
-   > A proxy in Express is a server that acts as an intermediary for requests from clients seeking resources from other servers. It can be used to forward requests to another server, handle load balancing, or provide additional security. To set up a proxy in Express, you can use the `http-proxy-middleware` package, which allows you to easily create a proxy middleware that forwards requests to a specified target server. You can configure the proxy middleware with options such as the target URL, path rewrites, and additional headers as needed.
+   > Avoid cors issues.
+   > Hide the real API url 
+   > add authentication or logging before forwarding requests.
+   > combine responses from mutiple APIs.
 
 19.What is the use of app.locals and res.locals?
 

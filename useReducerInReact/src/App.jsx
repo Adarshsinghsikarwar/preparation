@@ -21,6 +21,7 @@ const App = () => {
   return (
     <div>
       <button onClick={() => dispatch({ type: "increment" })}>+</button>
+      <button onClick={() => dispatch({ type: "decrement" })}>-</button>
     </div>
   );
 };
