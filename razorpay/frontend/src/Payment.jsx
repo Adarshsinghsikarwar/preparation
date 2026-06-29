@@ -4,6 +4,7 @@ const Payment = () => {
   // Local state to manage user inputs
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("upi");
   
   // Local state to manage payment status UI
   const [loading, setLoading] = useState(false);
@@ -14,7 +15,7 @@ const Payment = () => {
   const product = {
     name: "Frontend Masterclass",
     description: "Complete React & JavaScript Course",
-    price: 499, // Amount in Rupees
+    price: 1, // Amount in Rupees
   };
 
   /**
@@ -134,6 +135,7 @@ const Payment = () => {
           name: name,
           email: email,
           contact: "9999999999", // Mock contact number
+          method: paymentMethod === "upi" ? "upi" : "card",
         },
         notes: {
           address: "Razorpay Corporate Office",
@@ -199,6 +201,48 @@ const Payment = () => {
               required
               disabled={loading}
             />
+          </div>
+
+          <div className="payment-methods-selector">
+            <label className="section-label">Select Payment Method</label>
+            <div className="method-options">
+              <div 
+                className={`method-card ${paymentMethod === "upi" ? "active" : ""}`}
+                onClick={() => !loading && setPaymentMethod("upi")}
+              >
+                <div className="card-radio">
+                  <div className="radio-dot"></div>
+                </div>
+                <div className="card-info">
+                  <span className="card-title">UPI (Instant Payment)</span>
+                  <span className="card-desc">GPay, PhonePe, Paytm, QR Code</span>
+                  <div className="method-badges">
+                    <span className="method-badge upi">UPI</span>
+                    <span className="method-badge app">GPay</span>
+                    <span className="method-badge app">PhonePe</span>
+                    <span className="method-badge qr">QR Code</span>
+                  </div>
+                </div>
+              </div>
+
+              <div 
+                className={`method-card ${paymentMethod === "card_netbanking" ? "active" : ""}`}
+                onClick={() => !loading && setPaymentMethod("card_netbanking")}
+              >
+                <div className="card-radio">
+                  <div className="radio-dot"></div>
+                </div>
+                <div className="card-info">
+                  <span className="card-title">Cards & Netbanking</span>
+                  <span className="card-desc">Credit/Debit Cards, Netbanking, Wallets</span>
+                  <div className="method-badges">
+                    <span className="method-badge card">Card</span>
+                    <span className="method-badge bank">Bank</span>
+                    <span className="method-badge wallet">Wallet</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="product-summary">

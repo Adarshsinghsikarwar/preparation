@@ -238,3 +238,156 @@ body {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Payment Methods Selector */
+.payment-methods-selector {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.payment-methods-selector .section-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.method-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.method-card {
+  display: flex;
+  align-items: flex-start;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 1rem;
+}
+
+.method-card:hover {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.method-card.active {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.15);
+}
+
+/* Radio Button Simulation */
+.card-radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--text-secondary);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.2rem;
+  transition: border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.method-card:hover .card-radio {
+  border-color: var(--accent-color);
+}
+
+.method-card.active .card-radio {
+  border-color: var(--accent-color);
+}
+
+.radio-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.method-card.active .radio-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Info and Typography */
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Badges */
+.method-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.method-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.method-card.active .method-badge {
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+/* Accent Badges */
+.method-badge.upi {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+}
+
+.method-badge.app {
+  background: rgba(99, 102, 241, 0.08);
+  color: #c7d2fe;
+}
+
+.method-badge.qr {
+  background: rgba(16, 185, 129, 0.1);
+  color: #a7f3d0;
+}
+
+.method-badge.card {
+  background: rgba(129, 140, 248, 0.1);
+  color: #c7d2fe;
+}
+
+.method-badge.bank {
+  background: rgba(59, 130, 246, 0.1);
+  color: #93c5fd;
+}
+
+.method-badge.wallet {
+  background: rgba(245, 158, 11, 0.1);
+  color: #fde047;
+}

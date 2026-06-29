@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import razorpayInstance from "../../config/razorpayConfig.js";
+import razorpayInstance from "../config/razorpayConfig.js";
 
 /**
  * Controller to create a new Razorpay Order.
