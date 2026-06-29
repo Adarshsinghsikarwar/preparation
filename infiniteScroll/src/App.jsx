@@ -18,25 +18,10 @@ const App = () => {
     setProducts((prev) => [...prev, ...data.products]);
     setLoading(false);
   }
-
-  async function fetchProducts1() {
-    setLoading(true);
-    const res = await fetch(
-      `https://dummyjson.com/products?limit=${limit}&skip=${skip}`
-    );
-
-    const data = res.json();
-
-    setProducts((prev) => [...prev, ...data.products]);
-    setLoading(false);
-  }
-
   // Fetch products whenever skip changes
   useEffect(() => {
     fetchProducts();
   }, [skip]);
-
- 
 
   // Add scroll listener
   useEffect(() => {
@@ -57,6 +42,17 @@ const App = () => {
     };
   }, [loading]);
 
+  useEffect(() => {
+    function handleScroll() {
+      if (
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 100 &&
+        !loading
+      ) {
+        
+      }
+    }
+  }, [loading]);
   return (
     <div>
       <h1>Products</h1>

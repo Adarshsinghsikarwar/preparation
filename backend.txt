@@ -124,7 +124,7 @@ image kit password : Adarshsingh#12345
      server can't send data with his side. without any request
 44. it is bidirectional : here server and client both send the request to each other
 45 . persitent connection : this connection will not break
-46. Real-time and Lower latency
+46. Real-time and Lower latency 
 47. npm install socket.io
 48. open postman then select socket.io after that run localhost:3000
 49. websocket is a protocal and socket.io is a library
