@@ -42,17 +42,6 @@ const App = () => {
     };
   }, [loading]);
 
-  useEffect(() => {
-    function handleScroll() {
-      if (
-        window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 100 &&
-        !loading
-      ) {
-        
-      }
-    }
-  }, [loading]);
   return (
     <div>
       <h1>Products</h1>
