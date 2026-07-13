@@ -2,24 +2,24 @@
 import { useEffect } from "react";
 
 const Modal = ({ isOpen, onClose, title, children }) => {
-  useEffect(() => {
-    function handleKeyDown(e) {
-      if (e.key === "Escape") {
-        onClose();
-      }
-    }
+  // useEffect(() => {
+  //   function handleKeyDown(e) {
+  //     if (e.key === "Escape") {
+  //       onClose();
+  //     }
+  //   }
 
-    window.addEventListener("keydown", handleKeyDown);
+  //   window.addEventListener("keydown", handleKeyDown);
 
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [onClose]);
+  //   return () => {
+  //     window.removeEventListener("keydown", handleKeyDown);
+  //   };
+  // }, [onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div style={styles.overlay} onClick={onClose}>
+    <div style={styles.overlay}>
       <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
         <h2>{title}</h2>
 
