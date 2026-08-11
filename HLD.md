@@ -81,7 +81,7 @@ DNS : domain name system
   - when something is written to master database it will replicate to slave database
   - Stale data
   - for some reason reason if our slave database is failed then we can read from other slave.
-  - we have a algorithm to decide which slave become master . it is called election algorithm.
+  - we have a algorithm to decide which slave become master . it is called voting algorithm.
   - what if master database is failed then we make a slave as a master for some temporary time . slave database will be master for some time until master database is back to normal. this process is called failover.
 
   - for more user we have to make a cache layer
@@ -139,7 +139,7 @@ DNS : domain name system
 
     > CAP theorem:
 
-- it based on distributed system. why do we need distributed system. because initially we have s single server but it was not able to handle the big traffic.
+- it based on distributed system. why do we need distributed system. because initially we had s single server but it was not able to handle the big traffic.
 
 - CAP - Consistency, Availability, Partition tolerance
 

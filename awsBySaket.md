@@ -5,7 +5,7 @@
 - Resource policy
 
 - Regions - this is some geographic place
-- availibility zone - it is actual data center . why your data is going to be store.
+- availibility zone - it is actual data center. where your data is going to be store.
 
 # feauture of aws EC-2
 
@@ -16,7 +16,7 @@
 
 # EC-2 pricing Options
 
-- on demand
+- On demand
 - reserved
 
 # IAM (identity and access management)
@@ -32,7 +32,7 @@
 - these permission are allocated using JSON document called policy.
 - share diff permission to users in your organization.
 - when we create a new aws account. it is a root account . not everyone in your org should be having access to it.
-- manage users in your org by providing the relevant persmission
+- manage users in your org by providing the relevant permissions.
 - IAM allows you to manage users & thier level of access to the aws console .
 - set user permission & roles.
 
@@ -127,7 +127,7 @@
 - host a html , css , js based static site.
 - store & deliver media files such as images, videos , audio files.
 
-* archival srorage
+* archival storage
 
 - s3 glacier -
   - A low cost storage class for archiving data that is not frequently accessed.
@@ -166,7 +166,7 @@
 # serverless
 
 - we don't need to manage servers anymore.
-- what if we can focus more on writing logic rahter than maintaining servers which are running those logics.
+- what if we can focus more on writing logic rather than maintaining servers which are running those logics.
 - serverless is as function as a service (FAAS).
 
 * AWS Lambda
