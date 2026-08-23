@@ -1,0 +1,14 @@
+Cluster : 
+Pod : 
+Deployment component in kub 
+  - image
+  - cpu 
+  - ram 
+  - maxreplicas
+
+deployment manage pod in kub
+
+Service is also a ccomponent in kub
+
+ingress is http rule
+ingress controller (nginx )

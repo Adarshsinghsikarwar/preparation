@@ -52,4 +52,16 @@
    > real world example : operating system
 
    7. Evm 
+
+   8. solidity as a programming language
+     > data types : uint, int, bool, address, bytes, string , Array(fixed and dynamic), Struct, Enum, Mapping , Object
+     > control structures : if, else, for, while, do while, break, continue
+     > functions : function declaration, function visibility, function modifiers, function overloading, function overriding
+     > events : event declaration, event emission, event listening
+     > variables : state variables, local variables, global variables
+     > msg.sender, msg.value, msg.data, block.timestamp, block.number, tx.origin
+     > Functions : payable, view, pure, internal, external, public, private
+     > memory and storage : memory, storage, stack
+     > memory management : memory allocation, memory deallocation, memory optimization
+     > gate keeper functions : require, assert, revert
    

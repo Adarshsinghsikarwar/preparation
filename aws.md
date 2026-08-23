@@ -1,3 +1,14 @@
+platform as a service
+infrastructure as a service
+software as a service 
+
+which contains all three of the above services.it is called cloud provider
+
+ALB - 
+ECR - storing place for the image 
+ECS - 
+
+
 VPC - Virtual Private Cloud
 
 - in every VPC we have 2 or 4 subnets (public and private)
