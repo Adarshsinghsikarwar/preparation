@@ -7,6 +7,7 @@
 7.  cat index.js
 8.  ifconfig
 9.  ipconfig
+10. dns propagation 
 10. npx serve - it is a command to run the server
 11. sudo /etc/hosts - it is a command to edit the hosts file
 12. sudo vi /etc/hosts - it is a command to edit the hosts file using vi editors
@@ -38,6 +39,7 @@ step to perform reverse proxy using nginx
 1. install nginx
 2. add domain name for your server ip address.
 3. sudo vi /etc/nginx/nginx.conf - it is a command to edit the nginx configuration file
+4. sudo nginx -s reload - it is a command to reload the nginx configuration 
 
 events { # Event directives...
 }
@@ -83,3 +85,15 @@ server_name clothesapp.100devs.com;
 29. pm2 restart index.js - it is a command to restart the application using pm2
 30. pm2 examples - it is a command to check the examples of pm2
 31. curl localhost:3000 - it is a command to check if the application is running on port 3000
+
+
+
+
+1. let a GCP acc and do this there
+2. replace nginx with traffic /HAproxy/Apche/
+3. try deploying a react app.
+4. Get a domain (namecheap)
+5. try ASGs(auto scaling groups in AWS.)
+6. try to do cert management yourself . 
+7. Create a CI/CD pipeline to auto deploy to your server from GH
+8. forever or pm2(process management).

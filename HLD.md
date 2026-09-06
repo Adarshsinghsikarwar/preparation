@@ -236,6 +236,7 @@ decomposition:
 - availability
 - security : DDoS attack, SSL termination, Web Application Firewall (WAF)
 - responsiveness : health check, session persistence, content-based routing
+- TTFB - time to first byte . it is the time taken by the server to send the first byte of the response to the client. it is also called latency.  
 
 - Algorithm of load balancer:
   - static algorithm:
@@ -243,7 +244,147 @@ decomposition:
       limitation : doesn't consider the load on the server
     - wieghted round robin
     - it assign weight to each server based on its capacity. it is better than round robin.
+    limitation : doesn't consider the load on the server
     - IP hash
+    limimation : each user will always hit the same server. it is not good for load balancing.
 
 - Dynamic algorithm:
   - Least response time : it send request to the server which has least response time. it is better than static algorithm.
+   > first find the response time of each server
+   > then no of active connection of each server
+     no of active connection * response time of each server is minimum then send request to that server.
+  - least connection time : it send request to the server which has least connection time. it is better than least response time.
+  - wieghted least connection time : it assign weight to each server based on its capacity. it is better than least connection time.
+   > no of connection 
+   > wieght per server
+   > no of connection / wieght per server
+
+  - resource method : it send request to the server which has least resource usage. it is better than wieghted least connection time.
+   > each server has a agent . 
+   > to check if server is up .
+   > at a particular moment what is the capacity or load in that  server. 
+   > capacity/ load
+     1. no of active connection
+     2. response time
+     3. latency
+     4. health check
+
+  # load Balancer
+  1. Application level load balancer(ALB) : it will distribute on the basis of HTTP and HTTPS request. it is also called layer 7 load balancer.
+  2. Network level load balancer(NLB) : it will distribute on the basis of TCP and UDP and IP address. it is also called layer 3 load balancer.
+  3. tranport level load balancer(TLB) : it will distribute on the basis of size of packets. it is also called layer 4 load balancer.
+  4. global load balancer(GLB) : it will distribute on the basis of geographical location of the user. it is also called layer 8 load balancer.
+  5. DNS load balancer : it will distribute on the basis of DNS request. it is also called layer 9 load balancer.
+
+  types of load balancer:
+  1. hardware load balancer : it is a physical device. it is also called appliance load balancer. it is expensive and not scalable.
+  2. software load balancer(cloud based LB) : it is a software. it is also called virtual load balancer. it is cheap and scalable . example : AWS ELB, Nginx, HAProxy, Traefik, Envoy, Istio
+
+
+  # Rate limiting:
+  > problems :
+   1. client can send too many request within a timeframe. 
+   2. DDOS attack, DOS attack, brute force attack
+   3. server cost expensive. each request is expensive
+
+   three types of rate limiting:
+   1. client side rate limiting
+   2. server side rate limiting
+   3. middle ware rate limiting (API gateway is a middleware)
+
+   # client side rate limiting : 
+    - it is very simple to implement. 
+    - it is not secure. client can bypass the rate limiting.
+   
+   # Application use case of rate limiting:
+    1. server side language(java , C++ , javascript , python) : if you have fast server side language then you can implement rate limiting in server side language. it is secure and easy to implement.
+    2. generally 3rd party rate limiting provider use it in their API gateway.
+
+  # rate limiting on what : 
+   1. IP address : it is very simple to implement. it is not secure. client can bypass the rate limiting.
+   2. API key : it is secure. client can't bypass the rate limiting.
+   3. user id : it is secure. client can't bypass the rate limiting.
+   4. three way to handle rate limiting:
+    1. send status code 429 : too many request. it is not user friendly.
+    2. drop the request : it is not user friendly.
+    3. put the request in the message queue 
+
+  # algorithms of rate limiting: 
+    1. token bucket algorithm : 
+    2. leaky bucket algorithm :
+    3. fixed window algorithm :
+    4. sliding window algorithm :
+    5. sliding window counter algorithm :
+
+
+  # token bucket algorithm
+   1. Token builder will push tokens in fixed interval of time.
+   2. if bucket size is full all the new tokens will be overthrown (it is called overflow).
+   3. whenever a req comes it takes a token from bucket if available and go to the server. if not available then it will be rejected.
+   4. if bucket is empty then req is dropped . 
+   use : amazon 
+
+   PROS : 
+    1. simple to implement 
+    2. can handle burst traffic for small duration of time.
+   CONS:
+    1. To decide the bucket capacity and inflow . 
+
+  # Leaky Bucket algorithm 
+   1. Bucket capacity is 5 .
+   2. outflow 2req/sec.
+
+   pros : 1.simple to implement 
+          2.Even through burst traffic is there. 
+          3. our server will not crash. 
+
+   cons : 1.if DDOS /Dos happens , our server misses
+         2. valuable request(main req --> Starve)
+  
+   Application : 100APIs --> API wise . 
+  
+  # Fixed Window Counter
+
+   1.in fixed interval (say a sec , or a minute) , only a specific no , of req can come . 
+   2. fixed counter = 3 
+
+
+   pros : 
+    
+
+   cons : 
+    1. if burst traffic comes at edges of window
+    2. it may lead to server crash , high latency . 
+    
+  # Sliding window Log algorithm 
+
+   1. best Algorithm for Rate limiting strict 
+   2. whenever a req comes , it will first remove 
+   all the outdated req from the file . 
+   3. then it will log the new req and check , 
+   if the counter limit reached , drop the req else 
+   send it to server . 
+
+  # sliding window 2 Algorithm
+   1. Hybrid approach --> 7req/minute
+   2. rolling window 
+   3. formula : no .of req in curr interval + no.of req in prev interval * 70%
+
+   
+  # create our own Rate limiter .
+   
+   1. which algo to implement
+   --> fixed window counter
+   a. excepted counter = 3;
+   b. current counter = 3
+
+    DB ? SQL / NOSQL
+    DB ; it is slow 
+    
+    cached : In memory cached : redis
+
+    ![alt text](image.png)
+
+  # design a url shortener : 
+  
+
