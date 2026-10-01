@@ -387,4 +387,15 @@ decomposition:
 
   # design a url shortener : 
   
+  # notification service :
 
+  # messaging Queue:
+   1. Producer : it produce message and send to message queue
+   2. Queue : it store the message and send to consumer
+   3. Consumer : it consume message from message queue 
+   4. benifits of producer and consumers : 
+    a. producer and consumer can work on there own pace . 
+
+  # kafka is message queue and stream processing platform .
+   1. how kafka will solve above problem ?
+   2. kafka has very high throughput and low latency .

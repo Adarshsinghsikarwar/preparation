@@ -72,7 +72,6 @@ server_name clothesapp.100devs.com;
         proxy_cache_bypass $http_upgrade;
     }
     }
-
 }
 
 22. lsof -i :3000 - it is a command to check which process is using the port 3000
