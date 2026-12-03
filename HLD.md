@@ -24,6 +24,8 @@ distributed system:
 
 - node - it denote a single server.
 - data integrity is very hard to maintain in distributed system
+- data integrity mean : data should be accurate , complete , consistent through it lifecycle
+- 
 - network communication is also a challenge in distributed system
 - network communication are rule that both client and server follow to communicate with each other.
 
